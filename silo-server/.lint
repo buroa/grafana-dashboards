@@ -1,0 +1,8 @@
+---
+exclusions:
+  template-job-rule:
+    reason: All expands to the discovered Silo jobs; a custom ".+" value would also sum process metrics from unrelated jobs.
+  template-instance-rule:
+    reason: Replicas and transcode nodes are aggregated per job or listed per node.
+  target-instance-rule:
+    reason: Replicas and transcode nodes are aggregated per job or listed per node.

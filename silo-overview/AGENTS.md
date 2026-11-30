@@ -1,0 +1,9 @@
+# Silo / Overview
+
+Adds to the root AGENTS.md. The Silo trio splits by question: Overview is what watching is like, Server is the API and background jobs, Transcode is ffmpeg, routing and load on every Silo process. Verified metric traps for all three (silo-server build 3163, revision `bc17dc0`, VictoriaMetrics v1.157.0, 2026-11-30):
+
+- **Lazily created counters, on any backend:** every labelled Silo counter and histogram appears already above zero, and replicas restart often. Prometheus `increase()` drops the first event; VictoriaMetrics `increase()` counts it, so the usual `min_over_time ... unless` term double counts there. Use `(inc > d) or d or inc` with `inc = increase(x[R])` and `d = last_over_time(x[R]) - (x offset R or last_over_time(x[R]) * 0)`: the larger of the two is right on both. Per-hour buckets use `[$__interval] offset -$__interval` and plain `x` as the start value.
+- **VictoriaMetrics result cache:** it can return these binary expressions with series missing from older buckets, so a per-hour total runs under its range tile. `nocache=1` gives the right answer; verify with it.
+- `silo_playback_first_frame_seconds` and `silo_playback_stall_ratio` are client reports. Only Silo apps send them, Apple apps sent no first-frame events, and a stall ratio needs a finished plan with play time. `silo_playback_stall_ratio_count` is the plays count; `delivery` is `original_http`, `server_remux_progressive`, `server_remux_hls`, `server_transcode_hls` or `unknown`.
+- `silo_direct_stream_active` counts open original-file range requests, not viewers, and reads 0 at most scrapes. `silo_direct_stream_ends_total` is one per request: players open a new one for every seek, so only `stalled_reap` and `peer_timeout` mean trouble. Remux and transcode bytes have no counter.
+- Servers and transcode nodes that scale to zero drop their `up` series, so Status does not count them as missing.

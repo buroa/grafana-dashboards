@@ -1,0 +1,1710 @@
+{
+  "__inputs": [
+    {
+      "name": "DS_PROMETHEUS",
+      "label": "Prometheus",
+      "description": "",
+      "type": "datasource",
+      "pluginId": "prometheus",
+      "pluginName": "Prometheus"
+    }
+  ],
+  "__elements": {},
+  "__requires": [
+    {
+      "type": "grafana",
+      "id": "grafana",
+      "name": "Grafana",
+      "version": "13.1.3"
+    },
+    {
+      "type": "datasource",
+      "id": "prometheus",
+      "name": "Prometheus",
+      "version": "1.0.0"
+    },
+    {
+      "type": "panel",
+      "id": "bargauge",
+      "name": "Bar gauge",
+      "version": ""
+    },
+    {
+      "type": "panel",
+      "id": "stat",
+      "name": "Stat",
+      "version": ""
+    },
+    {
+      "type": "panel",
+      "id": "timeseries",
+      "name": "Time series",
+      "version": ""
+    }
+  ],
+  "annotations": {
+    "list": [
+      {
+        "builtIn": 1,
+        "datasource": {
+          "type": "grafana",
+          "uid": "-- Grafana --"
+        },
+        "enable": true,
+        "hide": true,
+        "iconColor": "rgba(0, 211, 255, 1)",
+        "name": "Annotations & Alerts",
+        "type": "dashboard"
+      },
+      {
+        "datasource": {
+          "type": "prometheus",
+          "uid": "${datasource}"
+        },
+        "enable": true,
+        "hide": true,
+        "iconColor": "#8a8a8a",
+        "name": "Silo restart",
+        "expr": "time() - max by (job) (process_start_time_seconds{job=~\"$job\"}) < 60",
+        "step": "1m",
+        "titleFormat": "Silo {{job}} started",
+        "textFormat": "",
+        "useValueForTime": false,
+        "filter": {
+          "exclude": false,
+          "ids": [
+            8,
+            9,
+            11,
+            12,
+            19
+          ]
+        }
+      }
+    ]
+  },
+  "description": "Silo media server: status, playback start time, stalls, plays by delivery and client, and streaming throughput.",
+  "editable": false,
+  "fiscalYearStartMonth": 0,
+  "graphTooltip": 1,
+  "id": null,
+  "links": [
+    {
+      "asDropdown": true,
+      "icon": "dashboard",
+      "includeVars": true,
+      "keepTime": true,
+      "tags": [
+        "silo"
+      ],
+      "targetBlank": false,
+      "title": "Silo dashboards",
+      "tooltip": "",
+      "type": "dashboards",
+      "url": ""
+    }
+  ],
+  "panels": [
+    {
+      "type": "stat",
+      "title": "Status",
+      "description": "Silo servers and transcode nodes answering scrapes. Any missing is DEGRADED; none is DOWN.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${datasource}"
+      },
+      "id": 1,
+      "gridPos": {
+        "w": 4,
+        "h": 4,
+        "x": 0,
+        "y": 0
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${datasource}"
+          },
+          "editorMode": "code",
+          "expr": "sum(up{job=~\"$job\"}) / count(up{job=~\"$job\"})",
+          "legendFormat": "",
+          "range": false,
+          "instant": true,
+          "refId": "A"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "red",
+                "value": null
+              },
+              {
+                "color": "yellow",
+                "value": 0.0001
+              },
+              {
+                "color": "green",
+                "value": 1
+              }
+            ]
+          },
+          "unit": "short",
+          "mappings": [
+            {
+              "type": "range",
+              "options": {
+                "from": 0,
+                "to": 0,
+                "result": {
+                  "text": "DOWN",
+                  "color": "red",
+                  "index": 0
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 0.0001,
+                "to": 0.9999,
+                "result": {
+                  "text": "DEGRADED",
+                  "color": "yellow",
+                  "index": 1
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 1,
+                "to": 1000000000.0,
+                "result": {
+                  "text": "ONLINE",
+                  "color": "green",
+                  "index": 2
+                }
+              }
+            }
+          ],
+          "noValue": "NO DATA"
+        },
+        "overrides": []
+      },
+      "options": {
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "auto",
+        "orientation": "auto",
+        "percentChangeColorMode": "standard",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "showPercentChange": false,
+        "textMode": "value",
+        "wideLayout": true,
+        "text": {
+          "titleSize": 13,
+          "valueSize": 30
+        }
+      }
+    },
+    {
+      "type": "stat",
+      "title": "Start time",
+      "description": "Average time from pressing play to the first frame in the selected range, as apps report it.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${datasource}"
+      },
+      "id": 2,
+      "gridPos": {
+        "w": 4,
+        "h": 4,
+        "x": 4,
+        "y": 0
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${datasource}"
+          },
+          "editorMode": "code",
+          "expr": "sum (((increase(silo_playback_first_frame_seconds_sum{job=~\"$job\"}[$__range]) > (last_over_time(silo_playback_first_frame_seconds_sum{job=~\"$job\"}[$__range]) - (silo_playback_first_frame_seconds_sum{job=~\"$job\"} offset $__range or last_over_time(silo_playback_first_frame_seconds_sum{job=~\"$job\"}[$__range]) * 0))) or (last_over_time(silo_playback_first_frame_seconds_sum{job=~\"$job\"}[$__range]) - (silo_playback_first_frame_seconds_sum{job=~\"$job\"} offset $__range or last_over_time(silo_playback_first_frame_seconds_sum{job=~\"$job\"}[$__range]) * 0)) or increase(silo_playback_first_frame_seconds_sum{job=~\"$job\"}[$__range]))) / (sum (((increase(silo_playback_first_frame_seconds_count{job=~\"$job\"}[$__range]) > (last_over_time(silo_playback_first_frame_seconds_count{job=~\"$job\"}[$__range]) - (silo_playback_first_frame_seconds_count{job=~\"$job\"} offset $__range or last_over_time(silo_playback_first_frame_seconds_count{job=~\"$job\"}[$__range]) * 0))) or (last_over_time(silo_playback_first_frame_seconds_count{job=~\"$job\"}[$__range]) - (silo_playback_first_frame_seconds_count{job=~\"$job\"} offset $__range or last_over_time(silo_playback_first_frame_seconds_count{job=~\"$job\"}[$__range]) * 0)) or increase(silo_playback_first_frame_seconds_count{job=~\"$job\"}[$__range]))) > 0)",
+          "legendFormat": "",
+          "range": false,
+          "instant": true,
+          "refId": "A"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "s",
+          "mappings": [],
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "yellow",
+                "value": 3
+              },
+              {
+                "color": "red",
+                "value": 8
+              }
+            ]
+          },
+          "noValue": "No plays"
+        },
+        "overrides": []
+      },
+      "options": {
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "auto",
+        "orientation": "auto",
+        "percentChangeColorMode": "standard",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "showPercentChange": false,
+        "textMode": "value",
+        "wideLayout": true,
+        "text": {
+          "titleSize": 13,
+          "valueSize": 30
+        }
+      }
+    },
+    {
+      "type": "stat",
+      "title": "Stalled",
+      "description": "Average share of play time spent stalled, per finished playback in the selected range.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${datasource}"
+      },
+      "id": 3,
+      "gridPos": {
+        "w": 4,
+        "h": 4,
+        "x": 8,
+        "y": 0
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${datasource}"
+          },
+          "editorMode": "code",
+          "expr": "sum (((increase(silo_playback_stall_ratio_sum{job=~\"$job\"}[$__range]) > (last_over_time(silo_playback_stall_ratio_sum{job=~\"$job\"}[$__range]) - (silo_playback_stall_ratio_sum{job=~\"$job\"} offset $__range or last_over_time(silo_playback_stall_ratio_sum{job=~\"$job\"}[$__range]) * 0))) or (last_over_time(silo_playback_stall_ratio_sum{job=~\"$job\"}[$__range]) - (silo_playback_stall_ratio_sum{job=~\"$job\"} offset $__range or last_over_time(silo_playback_stall_ratio_sum{job=~\"$job\"}[$__range]) * 0)) or increase(silo_playback_stall_ratio_sum{job=~\"$job\"}[$__range]))) / (sum (((increase(silo_playback_stall_ratio_count{job=~\"$job\"}[$__range]) > (last_over_time(silo_playback_stall_ratio_count{job=~\"$job\"}[$__range]) - (silo_playback_stall_ratio_count{job=~\"$job\"} offset $__range or last_over_time(silo_playback_stall_ratio_count{job=~\"$job\"}[$__range]) * 0))) or (last_over_time(silo_playback_stall_ratio_count{job=~\"$job\"}[$__range]) - (silo_playback_stall_ratio_count{job=~\"$job\"} offset $__range or last_over_time(silo_playback_stall_ratio_count{job=~\"$job\"}[$__range]) * 0)) or increase(silo_playback_stall_ratio_count{job=~\"$job\"}[$__range]))) > 0)",
+          "legendFormat": "",
+          "range": false,
+          "instant": true,
+          "refId": "A"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percentunit",
+          "mappings": [],
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "yellow",
+                "value": 0.01
+              },
+              {
+                "color": "red",
+                "value": 0.05
+              }
+            ]
+          },
+          "noValue": "No plays",
+          "decimals": 2
+        },
+        "overrides": []
+      },
+      "options": {
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "auto",
+        "orientation": "auto",
+        "percentChangeColorMode": "standard",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "showPercentChange": false,
+        "textMode": "value",
+        "wideLayout": true,
+        "text": {
+          "titleSize": 13,
+          "valueSize": 30
+        }
+      }
+    },
+    {
+      "type": "stat",
+      "title": "Plays",
+      "description": "Playbacks finished in the selected range, as apps report them.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${datasource}"
+      },
+      "id": 4,
+      "gridPos": {
+        "w": 4,
+        "h": 4,
+        "x": 12,
+        "y": 0
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${datasource}"
+          },
+          "editorMode": "code",
+          "expr": "sum(((increase(silo_playback_stall_ratio_count{job=~\"$job\"}[$__range]) > (last_over_time(silo_playback_stall_ratio_count{job=~\"$job\"}[$__range]) - (silo_playback_stall_ratio_count{job=~\"$job\"} offset $__range or last_over_time(silo_playback_stall_ratio_count{job=~\"$job\"}[$__range]) * 0))) or (last_over_time(silo_playback_stall_ratio_count{job=~\"$job\"}[$__range]) - (silo_playback_stall_ratio_count{job=~\"$job\"} offset $__range or last_over_time(silo_playback_stall_ratio_count{job=~\"$job\"}[$__range]) * 0)) or increase(silo_playback_stall_ratio_count{job=~\"$job\"}[$__range]))) or vector(0)",
+          "legendFormat": "",
+          "range": false,
+          "instant": true,
+          "refId": "A"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "locale",
+          "mappings": [],
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "text"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "text",
+                "value": null
+              }
+            ]
+          },
+          "decimals": 0
+        },
+        "overrides": []
+      },
+      "options": {
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "auto",
+        "orientation": "auto",
+        "percentChangeColorMode": "standard",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "showPercentChange": false,
+        "textMode": "value",
+        "wideLayout": true,
+        "text": {
+          "titleSize": 13,
+          "valueSize": 30
+        }
+      }
+    },
+    {
+      "type": "stat",
+      "title": "Direct play",
+      "description": "Share of finished playbacks in the selected range that needed no remux or transcode.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${datasource}"
+      },
+      "id": 5,
+      "gridPos": {
+        "w": 4,
+        "h": 4,
+        "x": 16,
+        "y": 0
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${datasource}"
+          },
+          "editorMode": "code",
+          "expr": "(sum(((increase(silo_playback_stall_ratio_count{job=~\"$job\",delivery=\"original_http\"}[$__range]) > (last_over_time(silo_playback_stall_ratio_count{job=~\"$job\",delivery=\"original_http\"}[$__range]) - (silo_playback_stall_ratio_count{job=~\"$job\",delivery=\"original_http\"} offset $__range or last_over_time(silo_playback_stall_ratio_count{job=~\"$job\",delivery=\"original_http\"}[$__range]) * 0))) or (last_over_time(silo_playback_stall_ratio_count{job=~\"$job\",delivery=\"original_http\"}[$__range]) - (silo_playback_stall_ratio_count{job=~\"$job\",delivery=\"original_http\"} offset $__range or last_over_time(silo_playback_stall_ratio_count{job=~\"$job\",delivery=\"original_http\"}[$__range]) * 0)) or increase(silo_playback_stall_ratio_count{job=~\"$job\",delivery=\"original_http\"}[$__range]))) or vector(0)) / (sum(((increase(silo_playback_stall_ratio_count{job=~\"$job\"}[$__range]) > (last_over_time(silo_playback_stall_ratio_count{job=~\"$job\"}[$__range]) - (silo_playback_stall_ratio_count{job=~\"$job\"} offset $__range or last_over_time(silo_playback_stall_ratio_count{job=~\"$job\"}[$__range]) * 0))) or (last_over_time(silo_playback_stall_ratio_count{job=~\"$job\"}[$__range]) - (silo_playback_stall_ratio_count{job=~\"$job\"} offset $__range or last_over_time(silo_playback_stall_ratio_count{job=~\"$job\"}[$__range]) * 0)) or increase(silo_playback_stall_ratio_count{job=~\"$job\"}[$__range]))) > 0)",
+          "legendFormat": "",
+          "range": false,
+          "instant": true,
+          "refId": "A"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percentunit",
+          "mappings": [],
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "text"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "text",
+                "value": null
+              }
+            ]
+          },
+          "noValue": "No plays",
+          "decimals": 0
+        },
+        "overrides": []
+      },
+      "options": {
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "auto",
+        "orientation": "auto",
+        "percentChangeColorMode": "standard",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "showPercentChange": false,
+        "textMode": "value",
+        "wideLayout": true,
+        "text": {
+          "titleSize": 13,
+          "valueSize": 30
+        }
+      }
+    },
+    {
+      "type": "stat",
+      "title": "Streamed",
+      "description": "Original-file bytes sent to players in the selected range.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${datasource}"
+      },
+      "id": 6,
+      "gridPos": {
+        "w": 4,
+        "h": 4,
+        "x": 20,
+        "y": 0
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${datasource}"
+          },
+          "editorMode": "code",
+          "expr": "sum(increase(silo_direct_stream_bytes_sent_total{job=~\"$job\"}[$__range]))",
+          "legendFormat": "",
+          "range": false,
+          "instant": true,
+          "refId": "A"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "bytes",
+          "mappings": [],
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "blue"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "blue",
+                "value": null
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "auto",
+        "orientation": "auto",
+        "percentChangeColorMode": "standard",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "showPercentChange": false,
+        "textMode": "value",
+        "wideLayout": true,
+        "text": {
+          "titleSize": 13,
+          "valueSize": 30
+        }
+      }
+    },
+    {
+      "type": "row",
+      "title": "Quality",
+      "collapsed": false,
+      "id": 7,
+      "gridPos": {
+        "h": 1,
+        "w": 24,
+        "x": 0,
+        "y": 4
+      }
+    },
+    {
+      "type": "timeseries",
+      "title": "Start time per hour",
+      "description": "Average time from pressing play to the first frame each hour, as apps report it.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${datasource}"
+      },
+      "id": 8,
+      "gridPos": {
+        "w": 12,
+        "h": 8,
+        "x": 0,
+        "y": 5
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${datasource}"
+          },
+          "editorMode": "code",
+          "expr": "sum (((increase(silo_playback_first_frame_seconds_sum{job=~\"$job\"}[$__interval] offset -$__interval) > (last_over_time(silo_playback_first_frame_seconds_sum{job=~\"$job\"}[$__interval] offset -$__interval) - (silo_playback_first_frame_seconds_sum{job=~\"$job\"} or last_over_time(silo_playback_first_frame_seconds_sum{job=~\"$job\"}[$__interval] offset -$__interval) * 0))) or (last_over_time(silo_playback_first_frame_seconds_sum{job=~\"$job\"}[$__interval] offset -$__interval) - (silo_playback_first_frame_seconds_sum{job=~\"$job\"} or last_over_time(silo_playback_first_frame_seconds_sum{job=~\"$job\"}[$__interval] offset -$__interval) * 0)) or increase(silo_playback_first_frame_seconds_sum{job=~\"$job\"}[$__interval] offset -$__interval))) / (sum (((increase(silo_playback_first_frame_seconds_count{job=~\"$job\"}[$__interval] offset -$__interval) > (last_over_time(silo_playback_first_frame_seconds_count{job=~\"$job\"}[$__interval] offset -$__interval) - (silo_playback_first_frame_seconds_count{job=~\"$job\"} or last_over_time(silo_playback_first_frame_seconds_count{job=~\"$job\"}[$__interval] offset -$__interval) * 0))) or (last_over_time(silo_playback_first_frame_seconds_count{job=~\"$job\"}[$__interval] offset -$__interval) - (silo_playback_first_frame_seconds_count{job=~\"$job\"} or last_over_time(silo_playback_first_frame_seconds_count{job=~\"$job\"}[$__interval] offset -$__interval) * 0)) or increase(silo_playback_first_frame_seconds_count{job=~\"$job\"}[$__interval] offset -$__interval))) > 0)",
+          "legendFormat": "Start time",
+          "range": true,
+          "instant": false,
+          "refId": "A"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "axisBorderShow": false,
+            "axisCenteredZero": false,
+            "axisColorMode": "text",
+            "axisLabel": "",
+            "axisPlacement": "auto",
+            "barAlignment": 1,
+            "barWidthFactor": 0.8,
+            "drawStyle": "bars",
+            "fillOpacity": 85,
+            "gradientMode": "none",
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            },
+            "insertNulls": false,
+            "lineInterpolation": "linear",
+            "lineWidth": 1,
+            "pointSize": 4,
+            "scaleDistribution": {
+              "type": "linear"
+            },
+            "showPoints": "never",
+            "spanNulls": false,
+            "stacking": {
+              "group": "A",
+              "mode": "normal"
+            },
+            "thresholdsStyle": {
+              "mode": "off"
+            },
+            "axisSoftMin": 0
+          },
+          "unit": "s",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Start time"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "fixedColor": "blue",
+                  "mode": "fixed"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "legend": {
+          "calcs": [
+            "mean"
+          ],
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "hideZeros": true,
+          "mode": "multi",
+          "sort": "desc"
+        }
+      },
+      "interval": "1h"
+    },
+    {
+      "type": "timeseries",
+      "title": "Stalled per hour",
+      "description": "Average share of play time spent stalled each hour, per finished playback.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${datasource}"
+      },
+      "id": 9,
+      "gridPos": {
+        "w": 12,
+        "h": 8,
+        "x": 12,
+        "y": 5
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${datasource}"
+          },
+          "editorMode": "code",
+          "expr": "sum (((increase(silo_playback_stall_ratio_sum{job=~\"$job\"}[$__interval] offset -$__interval) > (last_over_time(silo_playback_stall_ratio_sum{job=~\"$job\"}[$__interval] offset -$__interval) - (silo_playback_stall_ratio_sum{job=~\"$job\"} or last_over_time(silo_playback_stall_ratio_sum{job=~\"$job\"}[$__interval] offset -$__interval) * 0))) or (last_over_time(silo_playback_stall_ratio_sum{job=~\"$job\"}[$__interval] offset -$__interval) - (silo_playback_stall_ratio_sum{job=~\"$job\"} or last_over_time(silo_playback_stall_ratio_sum{job=~\"$job\"}[$__interval] offset -$__interval) * 0)) or increase(silo_playback_stall_ratio_sum{job=~\"$job\"}[$__interval] offset -$__interval))) / (sum (((increase(silo_playback_stall_ratio_count{job=~\"$job\"}[$__interval] offset -$__interval) > (last_over_time(silo_playback_stall_ratio_count{job=~\"$job\"}[$__interval] offset -$__interval) - (silo_playback_stall_ratio_count{job=~\"$job\"} or last_over_time(silo_playback_stall_ratio_count{job=~\"$job\"}[$__interval] offset -$__interval) * 0))) or (last_over_time(silo_playback_stall_ratio_count{job=~\"$job\"}[$__interval] offset -$__interval) - (silo_playback_stall_ratio_count{job=~\"$job\"} or last_over_time(silo_playback_stall_ratio_count{job=~\"$job\"}[$__interval] offset -$__interval) * 0)) or increase(silo_playback_stall_ratio_count{job=~\"$job\"}[$__interval] offset -$__interval))) > 0)",
+          "legendFormat": "Stalled",
+          "range": true,
+          "instant": false,
+          "refId": "A"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "axisBorderShow": false,
+            "axisCenteredZero": false,
+            "axisColorMode": "text",
+            "axisLabel": "",
+            "axisPlacement": "auto",
+            "barAlignment": 1,
+            "barWidthFactor": 0.8,
+            "drawStyle": "bars",
+            "fillOpacity": 85,
+            "gradientMode": "none",
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            },
+            "insertNulls": false,
+            "lineInterpolation": "linear",
+            "lineWidth": 1,
+            "pointSize": 4,
+            "scaleDistribution": {
+              "type": "linear"
+            },
+            "showPoints": "never",
+            "spanNulls": false,
+            "stacking": {
+              "group": "A",
+              "mode": "normal"
+            },
+            "thresholdsStyle": {
+              "mode": "off"
+            },
+            "axisSoftMin": 0,
+            "axisSoftMax": 0.01
+          },
+          "unit": "percentunit",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          },
+          "decimals": 2
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Stalled"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "fixedColor": "blue",
+                  "mode": "fixed"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "legend": {
+          "calcs": [
+            "mean"
+          ],
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "hideZeros": true,
+          "mode": "multi",
+          "sort": "desc"
+        }
+      },
+      "interval": "1h"
+    },
+    {
+      "type": "row",
+      "title": "Playback",
+      "collapsed": false,
+      "id": 10,
+      "gridPos": {
+        "h": 1,
+        "w": 24,
+        "x": 0,
+        "y": 13
+      }
+    },
+    {
+      "type": "timeseries",
+      "title": "Throughput",
+      "description": "Original-file bytes sent to players per second. Remuxed and transcoded streams are not counted.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${datasource}"
+      },
+      "id": 11,
+      "gridPos": {
+        "w": 12,
+        "h": 8,
+        "x": 0,
+        "y": 14
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${datasource}"
+          },
+          "editorMode": "code",
+          "expr": "sum(rate(silo_direct_stream_bytes_sent_total{job=~\"$job\"}[$__rate_interval]))",
+          "legendFormat": "Sent",
+          "range": true,
+          "instant": false,
+          "refId": "A"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "blue"
+          },
+          "custom": {
+            "axisBorderShow": false,
+            "axisCenteredZero": false,
+            "axisColorMode": "text",
+            "axisLabel": "",
+            "axisPlacement": "auto",
+            "barAlignment": 0,
+            "barWidthFactor": 0.8,
+            "drawStyle": "line",
+            "fillOpacity": 15,
+            "gradientMode": "opacity",
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            },
+            "insertNulls": false,
+            "lineInterpolation": "linear",
+            "lineWidth": 1,
+            "pointSize": 4,
+            "scaleDistribution": {
+              "type": "linear"
+            },
+            "showPoints": "never",
+            "spanNulls": false,
+            "stacking": {
+              "group": "A",
+              "mode": "none"
+            },
+            "thresholdsStyle": {
+              "mode": "off"
+            },
+            "axisSoftMin": 0
+          },
+          "unit": "binBps",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "calcs": [
+            "mean",
+            "max"
+          ],
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "hideZeros": true,
+          "mode": "multi",
+          "sort": "desc"
+        }
+      }
+    },
+    {
+      "type": "timeseries",
+      "title": "Plays per hour",
+      "description": "Finished playbacks each hour by how the server delivered them, as apps report them.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${datasource}"
+      },
+      "id": 12,
+      "gridPos": {
+        "w": 12,
+        "h": 8,
+        "x": 12,
+        "y": 14
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${datasource}"
+          },
+          "editorMode": "code",
+          "expr": "sum(((increase(silo_playback_stall_ratio_count{job=~\"$job\",delivery=\"original_http\"}[$__interval] offset -$__interval) > (last_over_time(silo_playback_stall_ratio_count{job=~\"$job\",delivery=\"original_http\"}[$__interval] offset -$__interval) - (silo_playback_stall_ratio_count{job=~\"$job\",delivery=\"original_http\"} or last_over_time(silo_playback_stall_ratio_count{job=~\"$job\",delivery=\"original_http\"}[$__interval] offset -$__interval) * 0))) or (last_over_time(silo_playback_stall_ratio_count{job=~\"$job\",delivery=\"original_http\"}[$__interval] offset -$__interval) - (silo_playback_stall_ratio_count{job=~\"$job\",delivery=\"original_http\"} or last_over_time(silo_playback_stall_ratio_count{job=~\"$job\",delivery=\"original_http\"}[$__interval] offset -$__interval) * 0)) or increase(silo_playback_stall_ratio_count{job=~\"$job\",delivery=\"original_http\"}[$__interval] offset -$__interval)))",
+          "legendFormat": "Direct play",
+          "range": true,
+          "instant": false,
+          "refId": "A"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${datasource}"
+          },
+          "editorMode": "code",
+          "expr": "sum(((increase(silo_playback_stall_ratio_count{job=~\"$job\",delivery=~\"server_remux_.+\"}[$__interval] offset -$__interval) > (last_over_time(silo_playback_stall_ratio_count{job=~\"$job\",delivery=~\"server_remux_.+\"}[$__interval] offset -$__interval) - (silo_playback_stall_ratio_count{job=~\"$job\",delivery=~\"server_remux_.+\"} or last_over_time(silo_playback_stall_ratio_count{job=~\"$job\",delivery=~\"server_remux_.+\"}[$__interval] offset -$__interval) * 0))) or (last_over_time(silo_playback_stall_ratio_count{job=~\"$job\",delivery=~\"server_remux_.+\"}[$__interval] offset -$__interval) - (silo_playback_stall_ratio_count{job=~\"$job\",delivery=~\"server_remux_.+\"} or last_over_time(silo_playback_stall_ratio_count{job=~\"$job\",delivery=~\"server_remux_.+\"}[$__interval] offset -$__interval) * 0)) or increase(silo_playback_stall_ratio_count{job=~\"$job\",delivery=~\"server_remux_.+\"}[$__interval] offset -$__interval)))",
+          "legendFormat": "Remux",
+          "range": true,
+          "instant": false,
+          "refId": "B"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${datasource}"
+          },
+          "editorMode": "code",
+          "expr": "sum(((increase(silo_playback_stall_ratio_count{job=~\"$job\",delivery=\"server_transcode_hls\"}[$__interval] offset -$__interval) > (last_over_time(silo_playback_stall_ratio_count{job=~\"$job\",delivery=\"server_transcode_hls\"}[$__interval] offset -$__interval) - (silo_playback_stall_ratio_count{job=~\"$job\",delivery=\"server_transcode_hls\"} or last_over_time(silo_playback_stall_ratio_count{job=~\"$job\",delivery=\"server_transcode_hls\"}[$__interval] offset -$__interval) * 0))) or (last_over_time(silo_playback_stall_ratio_count{job=~\"$job\",delivery=\"server_transcode_hls\"}[$__interval] offset -$__interval) - (silo_playback_stall_ratio_count{job=~\"$job\",delivery=\"server_transcode_hls\"} or last_over_time(silo_playback_stall_ratio_count{job=~\"$job\",delivery=\"server_transcode_hls\"}[$__interval] offset -$__interval) * 0)) or increase(silo_playback_stall_ratio_count{job=~\"$job\",delivery=\"server_transcode_hls\"}[$__interval] offset -$__interval)))",
+          "legendFormat": "Transcode",
+          "range": true,
+          "instant": false,
+          "refId": "C"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${datasource}"
+          },
+          "editorMode": "code",
+          "expr": "sum(((increase(silo_playback_stall_ratio_count{job=~\"$job\",delivery=\"unknown\"}[$__interval] offset -$__interval) > (last_over_time(silo_playback_stall_ratio_count{job=~\"$job\",delivery=\"unknown\"}[$__interval] offset -$__interval) - (silo_playback_stall_ratio_count{job=~\"$job\",delivery=\"unknown\"} or last_over_time(silo_playback_stall_ratio_count{job=~\"$job\",delivery=\"unknown\"}[$__interval] offset -$__interval) * 0))) or (last_over_time(silo_playback_stall_ratio_count{job=~\"$job\",delivery=\"unknown\"}[$__interval] offset -$__interval) - (silo_playback_stall_ratio_count{job=~\"$job\",delivery=\"unknown\"} or last_over_time(silo_playback_stall_ratio_count{job=~\"$job\",delivery=\"unknown\"}[$__interval] offset -$__interval) * 0)) or increase(silo_playback_stall_ratio_count{job=~\"$job\",delivery=\"unknown\"}[$__interval] offset -$__interval))) > 0",
+          "legendFormat": "Other",
+          "range": true,
+          "instant": false,
+          "refId": "D"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "axisBorderShow": false,
+            "axisCenteredZero": false,
+            "axisColorMode": "text",
+            "axisLabel": "",
+            "axisPlacement": "auto",
+            "barAlignment": 1,
+            "barWidthFactor": 0.8,
+            "drawStyle": "bars",
+            "fillOpacity": 85,
+            "gradientMode": "none",
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            },
+            "insertNulls": false,
+            "lineInterpolation": "linear",
+            "lineWidth": 1,
+            "pointSize": 4,
+            "scaleDistribution": {
+              "type": "linear"
+            },
+            "showPoints": "never",
+            "spanNulls": false,
+            "stacking": {
+              "group": "A",
+              "mode": "normal"
+            },
+            "thresholdsStyle": {
+              "mode": "off"
+            },
+            "axisSoftMin": 0
+          },
+          "unit": "locale",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          },
+          "decimals": 0
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Direct play"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "fixedColor": "blue",
+                  "mode": "fixed"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Remux"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "fixedColor": "light-blue",
+                  "mode": "fixed"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Transcode"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "fixedColor": "dark-blue",
+                  "mode": "fixed"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Other"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "fixedColor": "#8a8a8a",
+                  "mode": "fixed"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "legend": {
+          "calcs": [
+            "sum"
+          ],
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "hideZeros": true,
+          "mode": "multi",
+          "sort": "desc"
+        }
+      },
+      "interval": "1h"
+    },
+    {
+      "type": "row",
+      "title": "Quality \u00b7 start time by client, stalls by client & delivery",
+      "collapsed": true,
+      "id": 13,
+      "gridPos": {
+        "h": 1,
+        "w": 24,
+        "x": 0,
+        "y": 22
+      },
+      "panels": [
+        {
+          "type": "bargauge",
+          "title": "Start time by client",
+          "description": "Average time from pressing play to the first frame in the selected range, by app family.",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${datasource}"
+          },
+          "id": 14,
+          "gridPos": {
+            "w": 8,
+            "h": 8,
+            "x": 0,
+            "y": 23
+          },
+          "targets": [
+            {
+              "datasource": {
+                "type": "prometheus",
+                "uid": "${datasource}"
+              },
+              "editorMode": "code",
+              "expr": "sort_desc(topk(10, sum by (client) (((increase(silo_playback_first_frame_seconds_sum{job=~\"$job\"}[$__range]) > (last_over_time(silo_playback_first_frame_seconds_sum{job=~\"$job\"}[$__range]) - (silo_playback_first_frame_seconds_sum{job=~\"$job\"} offset $__range or last_over_time(silo_playback_first_frame_seconds_sum{job=~\"$job\"}[$__range]) * 0))) or (last_over_time(silo_playback_first_frame_seconds_sum{job=~\"$job\"}[$__range]) - (silo_playback_first_frame_seconds_sum{job=~\"$job\"} offset $__range or last_over_time(silo_playback_first_frame_seconds_sum{job=~\"$job\"}[$__range]) * 0)) or increase(silo_playback_first_frame_seconds_sum{job=~\"$job\"}[$__range]))) / (sum by (client) (((increase(silo_playback_first_frame_seconds_count{job=~\"$job\"}[$__range]) > (last_over_time(silo_playback_first_frame_seconds_count{job=~\"$job\"}[$__range]) - (silo_playback_first_frame_seconds_count{job=~\"$job\"} offset $__range or last_over_time(silo_playback_first_frame_seconds_count{job=~\"$job\"}[$__range]) * 0))) or (last_over_time(silo_playback_first_frame_seconds_count{job=~\"$job\"}[$__range]) - (silo_playback_first_frame_seconds_count{job=~\"$job\"} offset $__range or last_over_time(silo_playback_first_frame_seconds_count{job=~\"$job\"}[$__range]) * 0)) or increase(silo_playback_first_frame_seconds_count{job=~\"$job\"}[$__range]))) > 0)))",
+              "legendFormat": "{{client}}",
+              "range": false,
+              "instant": true,
+              "refId": "A"
+            }
+          ],
+          "fieldConfig": {
+            "defaults": {
+              "color": {
+                "mode": "thresholds"
+              },
+              "unit": "s",
+              "min": 0,
+              "mappings": [],
+              "displayName": "${__field.labels.client}",
+              "thresholds": {
+                "mode": "absolute",
+                "steps": [
+                  {
+                    "color": "blue",
+                    "value": null
+                  }
+                ]
+              },
+              "noValue": "No plays"
+            },
+            "overrides": []
+          },
+          "options": {
+            "displayMode": "basic",
+            "maxVizHeight": 24,
+            "minVizHeight": 24,
+            "minVizWidth": 8,
+            "namePlacement": "left",
+            "orientation": "horizontal",
+            "reduceOptions": {
+              "calcs": [
+                "lastNotNull"
+              ],
+              "fields": "",
+              "values": false
+            },
+            "showUnfilled": true,
+            "sizing": "manual",
+            "valueMode": "color",
+            "text": {
+              "valueSize": 18
+            },
+            "legend": {
+              "calcs": [],
+              "displayMode": "list",
+              "placement": "bottom",
+              "showLegend": false
+            }
+          }
+        },
+        {
+          "type": "bargauge",
+          "title": "Stalled by client",
+          "description": "Average share of play time spent stalled in the selected range, by app family.",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${datasource}"
+          },
+          "id": 15,
+          "gridPos": {
+            "w": 8,
+            "h": 8,
+            "x": 8,
+            "y": 23
+          },
+          "targets": [
+            {
+              "datasource": {
+                "type": "prometheus",
+                "uid": "${datasource}"
+              },
+              "editorMode": "code",
+              "expr": "sort_desc(topk(10, sum by (client) (((increase(silo_playback_stall_ratio_sum{job=~\"$job\"}[$__range]) > (last_over_time(silo_playback_stall_ratio_sum{job=~\"$job\"}[$__range]) - (silo_playback_stall_ratio_sum{job=~\"$job\"} offset $__range or last_over_time(silo_playback_stall_ratio_sum{job=~\"$job\"}[$__range]) * 0))) or (last_over_time(silo_playback_stall_ratio_sum{job=~\"$job\"}[$__range]) - (silo_playback_stall_ratio_sum{job=~\"$job\"} offset $__range or last_over_time(silo_playback_stall_ratio_sum{job=~\"$job\"}[$__range]) * 0)) or increase(silo_playback_stall_ratio_sum{job=~\"$job\"}[$__range]))) / (sum by (client) (((increase(silo_playback_stall_ratio_count{job=~\"$job\"}[$__range]) > (last_over_time(silo_playback_stall_ratio_count{job=~\"$job\"}[$__range]) - (silo_playback_stall_ratio_count{job=~\"$job\"} offset $__range or last_over_time(silo_playback_stall_ratio_count{job=~\"$job\"}[$__range]) * 0))) or (last_over_time(silo_playback_stall_ratio_count{job=~\"$job\"}[$__range]) - (silo_playback_stall_ratio_count{job=~\"$job\"} offset $__range or last_over_time(silo_playback_stall_ratio_count{job=~\"$job\"}[$__range]) * 0)) or increase(silo_playback_stall_ratio_count{job=~\"$job\"}[$__range]))) > 0)))",
+              "legendFormat": "{{client}}",
+              "range": false,
+              "instant": true,
+              "refId": "A"
+            }
+          ],
+          "fieldConfig": {
+            "defaults": {
+              "color": {
+                "mode": "thresholds"
+              },
+              "unit": "percentunit",
+              "min": 0,
+              "mappings": [],
+              "displayName": "${__field.labels.client}",
+              "thresholds": {
+                "mode": "absolute",
+                "steps": [
+                  {
+                    "color": "blue",
+                    "value": null
+                  }
+                ]
+              },
+              "decimals": 2,
+              "noValue": "No plays"
+            },
+            "overrides": []
+          },
+          "options": {
+            "displayMode": "basic",
+            "maxVizHeight": 24,
+            "minVizHeight": 24,
+            "minVizWidth": 8,
+            "namePlacement": "left",
+            "orientation": "horizontal",
+            "reduceOptions": {
+              "calcs": [
+                "lastNotNull"
+              ],
+              "fields": "",
+              "values": false
+            },
+            "showUnfilled": true,
+            "sizing": "manual",
+            "valueMode": "color",
+            "text": {
+              "valueSize": 18
+            },
+            "legend": {
+              "calcs": [],
+              "displayMode": "list",
+              "placement": "bottom",
+              "showLegend": false
+            }
+          }
+        },
+        {
+          "type": "bargauge",
+          "title": "Stalled by delivery",
+          "description": "Average share of play time spent stalled in the selected range, by how the server delivered the playback.",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${datasource}"
+          },
+          "id": 16,
+          "gridPos": {
+            "w": 8,
+            "h": 8,
+            "x": 16,
+            "y": 23
+          },
+          "targets": [
+            {
+              "datasource": {
+                "type": "prometheus",
+                "uid": "${datasource}"
+              },
+              "editorMode": "code",
+              "expr": "sort_desc(topk(10, label_replace(label_replace(label_replace(label_replace(label_replace(sum by (delivery) (((increase(silo_playback_stall_ratio_sum{job=~\"$job\"}[$__range]) > (last_over_time(silo_playback_stall_ratio_sum{job=~\"$job\"}[$__range]) - (silo_playback_stall_ratio_sum{job=~\"$job\"} offset $__range or last_over_time(silo_playback_stall_ratio_sum{job=~\"$job\"}[$__range]) * 0))) or (last_over_time(silo_playback_stall_ratio_sum{job=~\"$job\"}[$__range]) - (silo_playback_stall_ratio_sum{job=~\"$job\"} offset $__range or last_over_time(silo_playback_stall_ratio_sum{job=~\"$job\"}[$__range]) * 0)) or increase(silo_playback_stall_ratio_sum{job=~\"$job\"}[$__range]))) / (sum by (delivery) (((increase(silo_playback_stall_ratio_count{job=~\"$job\"}[$__range]) > (last_over_time(silo_playback_stall_ratio_count{job=~\"$job\"}[$__range]) - (silo_playback_stall_ratio_count{job=~\"$job\"} offset $__range or last_over_time(silo_playback_stall_ratio_count{job=~\"$job\"}[$__range]) * 0))) or (last_over_time(silo_playback_stall_ratio_count{job=~\"$job\"}[$__range]) - (silo_playback_stall_ratio_count{job=~\"$job\"} offset $__range or last_over_time(silo_playback_stall_ratio_count{job=~\"$job\"}[$__range]) * 0)) or increase(silo_playback_stall_ratio_count{job=~\"$job\"}[$__range]))) > 0), \"name\", \"$1\", \"delivery\", \"(.+)\"), \"name\", \"Direct play\", \"delivery\", \"original_http\"), \"name\", \"Remux\", \"delivery\", \"server_remux_progressive\"), \"name\", \"Remux (HLS)\", \"delivery\", \"server_remux_hls\"), \"name\", \"Transcode\", \"delivery\", \"server_transcode_hls\")))",
+              "legendFormat": "{{name}}",
+              "range": false,
+              "instant": true,
+              "refId": "A"
+            }
+          ],
+          "fieldConfig": {
+            "defaults": {
+              "color": {
+                "mode": "thresholds"
+              },
+              "unit": "percentunit",
+              "min": 0,
+              "mappings": [],
+              "displayName": "${__field.labels.name}",
+              "thresholds": {
+                "mode": "absolute",
+                "steps": [
+                  {
+                    "color": "blue",
+                    "value": null
+                  }
+                ]
+              },
+              "decimals": 2,
+              "noValue": "No plays"
+            },
+            "overrides": []
+          },
+          "options": {
+            "displayMode": "basic",
+            "maxVizHeight": 24,
+            "minVizHeight": 24,
+            "minVizWidth": 8,
+            "namePlacement": "left",
+            "orientation": "horizontal",
+            "reduceOptions": {
+              "calcs": [
+                "lastNotNull"
+              ],
+              "fields": "",
+              "values": false
+            },
+            "showUnfilled": true,
+            "sizing": "manual",
+            "valueMode": "color",
+            "text": {
+              "valueSize": 18
+            },
+            "legend": {
+              "calcs": [],
+              "displayMode": "list",
+              "placement": "bottom",
+              "showLegend": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "row",
+      "title": "Playback \u00b7 clients & dropped streams",
+      "collapsed": true,
+      "id": 17,
+      "gridPos": {
+        "h": 1,
+        "w": 24,
+        "x": 0,
+        "y": 23
+      },
+      "panels": [
+        {
+          "type": "bargauge",
+          "title": "Plays by client",
+          "description": "Finished playbacks in the selected range by app family.",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${datasource}"
+          },
+          "id": 18,
+          "gridPos": {
+            "w": 12,
+            "h": 8,
+            "x": 0,
+            "y": 24
+          },
+          "targets": [
+            {
+              "datasource": {
+                "type": "prometheus",
+                "uid": "${datasource}"
+              },
+              "editorMode": "code",
+              "expr": "sort_desc(topk(10, sum by (client) (((increase(silo_playback_stall_ratio_count{job=~\"$job\"}[$__range]) > (last_over_time(silo_playback_stall_ratio_count{job=~\"$job\"}[$__range]) - (silo_playback_stall_ratio_count{job=~\"$job\"} offset $__range or last_over_time(silo_playback_stall_ratio_count{job=~\"$job\"}[$__range]) * 0))) or (last_over_time(silo_playback_stall_ratio_count{job=~\"$job\"}[$__range]) - (silo_playback_stall_ratio_count{job=~\"$job\"} offset $__range or last_over_time(silo_playback_stall_ratio_count{job=~\"$job\"}[$__range]) * 0)) or increase(silo_playback_stall_ratio_count{job=~\"$job\"}[$__range]))) > 0))",
+              "legendFormat": "{{client}}",
+              "range": false,
+              "instant": true,
+              "refId": "A"
+            }
+          ],
+          "fieldConfig": {
+            "defaults": {
+              "color": {
+                "mode": "thresholds"
+              },
+              "unit": "short",
+              "min": 0,
+              "mappings": [],
+              "displayName": "${__field.labels.client}",
+              "thresholds": {
+                "mode": "absolute",
+                "steps": [
+                  {
+                    "color": "#8a8a8a",
+                    "value": null
+                  }
+                ]
+              },
+              "decimals": 0,
+              "noValue": "No plays"
+            },
+            "overrides": []
+          },
+          "options": {
+            "displayMode": "basic",
+            "maxVizHeight": 24,
+            "minVizHeight": 24,
+            "minVizWidth": 8,
+            "namePlacement": "left",
+            "orientation": "horizontal",
+            "reduceOptions": {
+              "calcs": [
+                "lastNotNull"
+              ],
+              "fields": "",
+              "values": false
+            },
+            "showUnfilled": true,
+            "sizing": "manual",
+            "valueMode": "color",
+            "text": {
+              "valueSize": 18
+            },
+            "legend": {
+              "calcs": [],
+              "displayMode": "list",
+              "placement": "bottom",
+              "showLegend": false
+            }
+          }
+        },
+        {
+          "type": "timeseries",
+          "title": "Dropped streams per hour",
+          "description": "Original-file streams the server closed each hour because the player stopped reading or stopped answering.",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${datasource}"
+          },
+          "id": 19,
+          "gridPos": {
+            "w": 12,
+            "h": 8,
+            "x": 12,
+            "y": 24
+          },
+          "targets": [
+            {
+              "datasource": {
+                "type": "prometheus",
+                "uid": "${datasource}"
+              },
+              "editorMode": "code",
+              "expr": "sum(((increase(silo_direct_stream_ends_total{job=~\"$job\",outcome=\"stalled_reap\"}[$__interval] offset -$__interval) > (last_over_time(silo_direct_stream_ends_total{job=~\"$job\",outcome=\"stalled_reap\"}[$__interval] offset -$__interval) - (silo_direct_stream_ends_total{job=~\"$job\",outcome=\"stalled_reap\"} or last_over_time(silo_direct_stream_ends_total{job=~\"$job\",outcome=\"stalled_reap\"}[$__interval] offset -$__interval) * 0))) or (last_over_time(silo_direct_stream_ends_total{job=~\"$job\",outcome=\"stalled_reap\"}[$__interval] offset -$__interval) - (silo_direct_stream_ends_total{job=~\"$job\",outcome=\"stalled_reap\"} or last_over_time(silo_direct_stream_ends_total{job=~\"$job\",outcome=\"stalled_reap\"}[$__interval] offset -$__interval) * 0)) or increase(silo_direct_stream_ends_total{job=~\"$job\",outcome=\"stalled_reap\"}[$__interval] offset -$__interval))) > 0",
+              "legendFormat": "Stopped reading",
+              "range": true,
+              "instant": false,
+              "refId": "A"
+            },
+            {
+              "datasource": {
+                "type": "prometheus",
+                "uid": "${datasource}"
+              },
+              "editorMode": "code",
+              "expr": "sum(((increase(silo_direct_stream_ends_total{job=~\"$job\",outcome=\"peer_timeout\"}[$__interval] offset -$__interval) > (last_over_time(silo_direct_stream_ends_total{job=~\"$job\",outcome=\"peer_timeout\"}[$__interval] offset -$__interval) - (silo_direct_stream_ends_total{job=~\"$job\",outcome=\"peer_timeout\"} or last_over_time(silo_direct_stream_ends_total{job=~\"$job\",outcome=\"peer_timeout\"}[$__interval] offset -$__interval) * 0))) or (last_over_time(silo_direct_stream_ends_total{job=~\"$job\",outcome=\"peer_timeout\"}[$__interval] offset -$__interval) - (silo_direct_stream_ends_total{job=~\"$job\",outcome=\"peer_timeout\"} or last_over_time(silo_direct_stream_ends_total{job=~\"$job\",outcome=\"peer_timeout\"}[$__interval] offset -$__interval) * 0)) or increase(silo_direct_stream_ends_total{job=~\"$job\",outcome=\"peer_timeout\"}[$__interval] offset -$__interval))) > 0",
+              "legendFormat": "Stopped answering",
+              "range": true,
+              "instant": false,
+              "refId": "B"
+            }
+          ],
+          "fieldConfig": {
+            "defaults": {
+              "color": {
+                "mode": "palette-classic"
+              },
+              "custom": {
+                "axisBorderShow": false,
+                "axisCenteredZero": false,
+                "axisColorMode": "text",
+                "axisLabel": "",
+                "axisPlacement": "auto",
+                "barAlignment": 1,
+                "barWidthFactor": 0.8,
+                "drawStyle": "bars",
+                "fillOpacity": 85,
+                "gradientMode": "none",
+                "hideFrom": {
+                  "legend": false,
+                  "tooltip": false,
+                  "viz": false
+                },
+                "insertNulls": false,
+                "lineInterpolation": "linear",
+                "lineWidth": 1,
+                "pointSize": 4,
+                "scaleDistribution": {
+                  "type": "linear"
+                },
+                "showPoints": "never",
+                "spanNulls": false,
+                "stacking": {
+                  "group": "A",
+                  "mode": "normal"
+                },
+                "thresholdsStyle": {
+                  "mode": "off"
+                },
+                "axisSoftMin": 0
+              },
+              "unit": "locale",
+              "thresholds": {
+                "mode": "absolute",
+                "steps": [
+                  {
+                    "color": "green",
+                    "value": null
+                  }
+                ]
+              },
+              "decimals": 0,
+              "noValue": "No dropped streams"
+            },
+            "overrides": [
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "Stopped reading"
+                },
+                "properties": [
+                  {
+                    "id": "color",
+                    "value": {
+                      "fixedColor": "yellow",
+                      "mode": "fixed"
+                    }
+                  },
+                  {
+                    "id": "custom.lineWidth",
+                    "value": 0
+                  }
+                ]
+              },
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "Stopped answering"
+                },
+                "properties": [
+                  {
+                    "id": "color",
+                    "value": {
+                      "fixedColor": "red",
+                      "mode": "fixed"
+                    }
+                  },
+                  {
+                    "id": "custom.lineWidth",
+                    "value": 0
+                  }
+                ]
+              }
+            ]
+          },
+          "options": {
+            "legend": {
+              "calcs": [
+                "sum"
+              ],
+              "displayMode": "list",
+              "placement": "bottom",
+              "showLegend": true
+            },
+            "tooltip": {
+              "hideZeros": true,
+              "mode": "multi",
+              "sort": "desc"
+            }
+          },
+          "interval": "1h"
+        }
+      ]
+    }
+  ],
+  "refresh": "1m",
+  "schemaVersion": 42,
+  "tags": [
+    "silo",
+    "media",
+    "streaming"
+  ],
+  "templating": {
+    "list": [
+      {
+        "current": {
+          "text": "${DS_PROMETHEUS}",
+          "value": "${DS_PROMETHEUS}"
+        },
+        "hide": 0,
+        "includeAll": false,
+        "label": "Data source",
+        "multi": false,
+        "name": "datasource",
+        "options": [],
+        "query": "prometheus",
+        "refresh": 1,
+        "regex": "",
+        "skipUrlSync": false,
+        "type": "datasource"
+      },
+      {
+        "current": {},
+        "datasource": {
+          "type": "prometheus",
+          "uid": "${datasource}"
+        },
+        "definition": "label_values(silo_build_info, job)",
+        "hide": 2,
+        "includeAll": true,
+        "label": "Job",
+        "multi": true,
+        "name": "job",
+        "options": [],
+        "query": {
+          "qryType": 1,
+          "query": "label_values(silo_build_info, job)",
+          "refId": "PrometheusVariableQueryEditor-VariableQuery"
+        },
+        "refresh": 2,
+        "regex": "",
+        "skipUrlSync": false,
+        "sort": 1,
+        "type": "query"
+      }
+    ]
+  },
+  "time": {
+    "from": "now-24h",
+    "to": "now"
+  },
+  "timepicker": {},
+  "timezone": "browser",
+  "title": "Silo / Overview",
+  "uid": "silo-overview",
+  "version": 1,
+  "weekStart": "",
+  "gnetId": 26152
+}
