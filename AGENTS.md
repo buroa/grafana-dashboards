@@ -108,6 +108,8 @@ Start from these panels instead of from scratch; they carry the house sizes and 
 Verified; don't relearn them. Dashboard-specific traps live in that folder's `AGENTS.md`; note the exporter version a new one was verified on.
 
 - **Prometheus 3 normalizes `le`** to `100.0`: match with `le=~"100(\\.0)?"`.
+- **Lazily created counters** appear already above zero. Prometheus `increase()` drops that first event; VictoriaMetrics counts it, so adding a `min_over_time ... unless` term double counts there. Use `(inc > d) or d or inc` with `inc = increase(x[R])` and `d = last_over_time(x[R]) - (x offset R or last_over_time(x[R]) * 0)`: right on both.
+- **VictoriaMetrics result cache** can drop series from older buckets of such binary expressions; check totals with `nocache=1`.
 - **"Metric might not be a counter"** shows on `rate()` of any counter without a `_total` suffix. Harmless.
 
 ## Grafana 13 quirks
@@ -116,4 +118,4 @@ Verified; don't relearn them. Dashboard-specific traps live in that folder's `AG
 - A state timeline with no data errors with "Data does not have a time field"; fall back with `or on() label_replace(vector(1), ...)`.
 - The transpose transformation turns a leading string field into the header.
 - Query variable regexes accept named `(?<value>…)(?<text>…)` groups.
-- Range queries end at the last whole step, and a `[$__interval]` window counts the bucket that ends at its step, so per-hour and per-day panels label each bucket with its end and never show the current one. Count forward instead: `[$__interval] offset -$__interval` on every window and subquery, `unless x` (not `unless x offset $__interval`) in lazy-counter terms, and `barAlignment: 1` on bars. Needs Prometheus 2.33 or later. A per-hour legend total therefore spans the aligned buckets, running hour included, and can exceed the matching range tile by up to one bucket; that is accepted.
+- Range queries end at the last whole step, and a `[$__interval]` window counts the bucket that ends at its step, so per-hour and per-day panels label each bucket with its end and never show the current one. Count forward instead: `[$__interval] offset -$__interval` on every window and subquery, plain `x` (not `x offset $__interval`) as the start value in lazy-counter terms, and `barAlignment: 1` on bars. Needs Prometheus 2.33 or later. A per-hour legend total therefore spans the aligned buckets, running hour included, and can exceed the matching range tile by up to one bucket; that is accepted.
