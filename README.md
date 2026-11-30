@@ -15,6 +15,9 @@ Grafana dashboards for a home lab, published on [grafana.com](https://grafana.co
 | [Envoy Gateway / Upstream](envoy-gateway-upstream) | [25870](https://grafana.com/grafana/dashboards/25870) | Envoy proxy metrics |
 | [Envoy Gateway / Downstream](envoy-gateway-downstream) | [25871](https://grafana.com/grafana/dashboards/25871) | Envoy proxy metrics |
 | [Gatus / Overview](gatus) | [25874](https://grafana.com/grafana/dashboards/25874) | [Gatus](https://github.com/TwiN/gatus) metrics |
+| [Silo / Overview](silo-overview) | [26152](https://grafana.com/grafana/dashboards/26152) | [Silo](https://github.com/Silo-Server/silo-server) metrics |
+| [Silo / Server](silo-server) | [26153](https://grafana.com/grafana/dashboards/26153) | [Silo](https://github.com/Silo-Server/silo-server) metrics |
+| [Silo / Transcode](silo-transcode) | [26154](https://grafana.com/grafana/dashboards/26154) | [Silo](https://github.com/Silo-Server/silo-server) metrics |
 | [qBittorrent / Overview](qbittorrent) | [25156](https://grafana.com/grafana/dashboards/25156) | [qui](https://github.com/autobrr/qui) metrics |
 | [ZFS / Overview](zfs) | [24987](https://grafana.com/grafana/dashboards/24987) | node-exporter `zfs` collector, smartctl_exporter |
 
