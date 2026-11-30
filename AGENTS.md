@@ -94,7 +94,7 @@ Start from these panels instead of from scratch; they carry the house sizes and 
 | Per-entity grid | qbittorrent · Upload by tracker per hour |
 | Key/value facts | apc-ups · Battery record |
 | Stats in a collapsed row | qbittorrent · Library |
-| Usually-empty panel | brrpolice · Errors per hour |
+| Usually-empty panel | envoy-gateway-overview · DNS timeouts per hour |
 
 ## Verification
 
