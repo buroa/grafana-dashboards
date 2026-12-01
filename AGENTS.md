@@ -108,7 +108,7 @@ Start from these panels instead of from scratch; they carry the house sizes and 
 Verified; don't relearn them. Dashboard-specific traps live in that folder's `AGENTS.md`; note the exporter version a new one was verified on.
 
 - **Prometheus 3 normalizes `le`** to `100.0`: match with `le=~"100(\\.0)?"`.
-- **Lazily created counters** appear already above zero. Prometheus `increase()` drops that first event; VictoriaMetrics counts it, so adding a `min_over_time ... unless` term double counts there. Use `(inc > d) or d or inc` with `inc = increase(x[R])` and `d = last_over_time(x[R]) - (x offset R or last_over_time(x[R]) * 0)`: right on both.
+- **Lazily created counters** appear already above zero. Prometheus `increase()` drops that first event; VictoriaMetrics counts it, so adding a `min_over_time ... unless` term double counts there. Use `(inc > d) or d or inc` with `inc = increase(x[R])` and `d = last_over_time(x[R]) - (x offset R or last_over_time(x[R]) * 0)`: right on both. Plain `increase()` or `rate()` is not a substitute where events are rare: on Silo it read a 1.3 s start time instead of 3.9 s (2026-11-30).
 - **VictoriaMetrics result cache** can drop series from older buckets of such binary expressions; check totals with `nocache=1`.
 - **"Metric might not be a counter"** shows on `rate()` of any counter without a `_total` suffix. Harmless.
 

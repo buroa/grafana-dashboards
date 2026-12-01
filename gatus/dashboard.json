@@ -85,7 +85,8 @@
             13,
             14,
             17,
-            18
+            18,
+            25
           ]
         }
       }
@@ -229,7 +230,7 @@
     {
       "type": "stat",
       "title": "Uptime",
-      "description": "Average endpoint uptime in the selected range: each endpoint's share of passing checks.",
+      "description": "Average share of checks that passed in the selected range, across endpoints.",
       "datasource": {
         "type": "prometheus",
         "uid": "${datasource}"
@@ -248,7 +249,7 @@
             "uid": "${datasource}"
           },
           "editorMode": "code",
-          "expr": "avg((sum_over_time((sum by (key, group, name) (gatus_results_total{job=~\"$job\",group=~\"$group\",name=~\"$endpoint\",success=\"true\"} - gatus_results_total{job=~\"$job\",group=~\"$group\",name=~\"$endpoint\",success=\"true\"} offset 1m >= 0 or gatus_results_total{job=~\"$job\",group=~\"$group\",name=~\"$endpoint\",success=\"true\"} < gatus_results_total{job=~\"$job\",group=~\"$group\",name=~\"$endpoint\",success=\"true\"} offset 1m or (gatus_results_total{job=~\"$job\",group=~\"$group\",name=~\"$endpoint\",success=\"true\"} unless gatus_results_total{job=~\"$job\",group=~\"$group\",name=~\"$endpoint\",success=\"true\"} offset 1m) and on (job, instance) (up{job=~\"$job\"} offset 1m == 1 or time() - process_start_time_seconds{job=~\"$job\"} < 900)))[$__range:1m]) or sum_over_time((sum by (key, group, name) (gatus_results_total{job=~\"$job\",group=~\"$group\",name=~\"$endpoint\",success=\"false\"} - gatus_results_total{job=~\"$job\",group=~\"$group\",name=~\"$endpoint\",success=\"false\"} offset 1m >= 0 or gatus_results_total{job=~\"$job\",group=~\"$group\",name=~\"$endpoint\",success=\"false\"} < gatus_results_total{job=~\"$job\",group=~\"$group\",name=~\"$endpoint\",success=\"false\"} offset 1m or (gatus_results_total{job=~\"$job\",group=~\"$group\",name=~\"$endpoint\",success=\"false\"} unless gatus_results_total{job=~\"$job\",group=~\"$group\",name=~\"$endpoint\",success=\"false\"} offset 1m) and on (job, instance) (up{job=~\"$job\"} offset 1m == 1 or time() - process_start_time_seconds{job=~\"$job\"} < 900)))[$__range:1m]) * 0) / ((sum_over_time((sum by (key, group, name) (gatus_results_total{job=~\"$job\",group=~\"$group\",name=~\"$endpoint\",success=\"true\"} - gatus_results_total{job=~\"$job\",group=~\"$group\",name=~\"$endpoint\",success=\"true\"} offset 1m >= 0 or gatus_results_total{job=~\"$job\",group=~\"$group\",name=~\"$endpoint\",success=\"true\"} < gatus_results_total{job=~\"$job\",group=~\"$group\",name=~\"$endpoint\",success=\"true\"} offset 1m or (gatus_results_total{job=~\"$job\",group=~\"$group\",name=~\"$endpoint\",success=\"true\"} unless gatus_results_total{job=~\"$job\",group=~\"$group\",name=~\"$endpoint\",success=\"true\"} offset 1m) and on (job, instance) (up{job=~\"$job\"} offset 1m == 1 or time() - process_start_time_seconds{job=~\"$job\"} < 900)))[$__range:1m]) or sum_over_time((sum by (key, group, name) (gatus_results_total{job=~\"$job\",group=~\"$group\",name=~\"$endpoint\",success=\"false\"} - gatus_results_total{job=~\"$job\",group=~\"$group\",name=~\"$endpoint\",success=\"false\"} offset 1m >= 0 or gatus_results_total{job=~\"$job\",group=~\"$group\",name=~\"$endpoint\",success=\"false\"} < gatus_results_total{job=~\"$job\",group=~\"$group\",name=~\"$endpoint\",success=\"false\"} offset 1m or (gatus_results_total{job=~\"$job\",group=~\"$group\",name=~\"$endpoint\",success=\"false\"} unless gatus_results_total{job=~\"$job\",group=~\"$group\",name=~\"$endpoint\",success=\"false\"} offset 1m) and on (job, instance) (up{job=~\"$job\"} offset 1m == 1 or time() - process_start_time_seconds{job=~\"$job\"} < 900)))[$__range:1m]) * 0) + (sum_over_time((sum by (key, group, name) (gatus_results_total{job=~\"$job\",group=~\"$group\",name=~\"$endpoint\",success=\"false\"} - gatus_results_total{job=~\"$job\",group=~\"$group\",name=~\"$endpoint\",success=\"false\"} offset 1m >= 0 or gatus_results_total{job=~\"$job\",group=~\"$group\",name=~\"$endpoint\",success=\"false\"} < gatus_results_total{job=~\"$job\",group=~\"$group\",name=~\"$endpoint\",success=\"false\"} offset 1m or (gatus_results_total{job=~\"$job\",group=~\"$group\",name=~\"$endpoint\",success=\"false\"} unless gatus_results_total{job=~\"$job\",group=~\"$group\",name=~\"$endpoint\",success=\"false\"} offset 1m) and on (job, instance) (up{job=~\"$job\"} offset 1m == 1 or time() - process_start_time_seconds{job=~\"$job\"} < 900)))[$__range:1m]) or sum_over_time((sum by (key, group, name) (gatus_results_total{job=~\"$job\",group=~\"$group\",name=~\"$endpoint\",success=\"true\"} - gatus_results_total{job=~\"$job\",group=~\"$group\",name=~\"$endpoint\",success=\"true\"} offset 1m >= 0 or gatus_results_total{job=~\"$job\",group=~\"$group\",name=~\"$endpoint\",success=\"true\"} < gatus_results_total{job=~\"$job\",group=~\"$group\",name=~\"$endpoint\",success=\"true\"} offset 1m or (gatus_results_total{job=~\"$job\",group=~\"$group\",name=~\"$endpoint\",success=\"true\"} unless gatus_results_total{job=~\"$job\",group=~\"$group\",name=~\"$endpoint\",success=\"true\"} offset 1m) and on (job, instance) (up{job=~\"$job\"} offset 1m == 1 or time() - process_start_time_seconds{job=~\"$job\"} < 900)))[$__range:1m]) * 0)))",
+          "expr": "avg(sum by (group, name) (sum_over_time(gatus_results_endpoint_success{job=~\"$job\",group=~\"$group\",name=~\"$endpoint\"}[$__range])) / sum by (group, name) (count_over_time(gatus_results_endpoint_success{job=~\"$job\",group=~\"$group\",name=~\"$endpoint\"}[$__range])))",
           "legendFormat": "",
           "range": false,
           "instant": true,
@@ -474,7 +475,7 @@
             "uid": "${datasource}"
           },
           "editorMode": "code",
-          "expr": "quantile(0.5, sum by (key, group, name) (sum_over_time((gatus_results_duration_seconds{job=~\"$job\",group=~\"$group\",name=~\"$endpoint\",type!=\"UNKNOWN\"} and gatus_results_endpoint_success{job=~\"$job\",group=~\"$group\",name=~\"$endpoint\"} == 1)[$__range:30s])) / sum by (key, group, name) (count_over_time((gatus_results_duration_seconds{job=~\"$job\",group=~\"$group\",name=~\"$endpoint\",type!=\"UNKNOWN\"} and gatus_results_endpoint_success{job=~\"$job\",group=~\"$group\",name=~\"$endpoint\"} == 1)[$__range:30s])))",
+          "expr": "quantile(0.5, avg_over_time((avg by (group, name) (gatus_results_duration_seconds{job=~\"$job\",group=~\"$group\",name=~\"$endpoint\",type!=\"UNKNOWN\"} and gatus_results_endpoint_success{job=~\"$job\",group=~\"$group\",name=~\"$endpoint\"} == 1))[$__range:1m]))",
           "legendFormat": "",
           "range": false,
           "instant": true,
@@ -696,8 +697,8 @@
             "uid": "${datasource}"
           },
           "editorMode": "code",
-          "expr": "label_replace(label_join((sum_over_time((sum by (key, group, name) (gatus_results_total{job=~\"$job\",group=~\"$group\",name=~\"$endpoint\",success=\"true\"} - gatus_results_total{job=~\"$job\",group=~\"$group\",name=~\"$endpoint\",success=\"true\"} offset 1m >= 0 or gatus_results_total{job=~\"$job\",group=~\"$group\",name=~\"$endpoint\",success=\"true\"} < gatus_results_total{job=~\"$job\",group=~\"$group\",name=~\"$endpoint\",success=\"true\"} offset 1m or (gatus_results_total{job=~\"$job\",group=~\"$group\",name=~\"$endpoint\",success=\"true\"} unless gatus_results_total{job=~\"$job\",group=~\"$group\",name=~\"$endpoint\",success=\"true\"} offset 1m) and on (job, instance) (up{job=~\"$job\"} offset 1m == 1 or time() - process_start_time_seconds{job=~\"$job\"} < 900)))[$__interval:1m] offset -$__interval) or sum_over_time((sum by (key, group, name) (gatus_results_total{job=~\"$job\",group=~\"$group\",name=~\"$endpoint\",success=\"false\"} - gatus_results_total{job=~\"$job\",group=~\"$group\",name=~\"$endpoint\",success=\"false\"} offset 1m >= 0 or gatus_results_total{job=~\"$job\",group=~\"$group\",name=~\"$endpoint\",success=\"false\"} < gatus_results_total{job=~\"$job\",group=~\"$group\",name=~\"$endpoint\",success=\"false\"} offset 1m or (gatus_results_total{job=~\"$job\",group=~\"$group\",name=~\"$endpoint\",success=\"false\"} unless gatus_results_total{job=~\"$job\",group=~\"$group\",name=~\"$endpoint\",success=\"false\"} offset 1m) and on (job, instance) (up{job=~\"$job\"} offset 1m == 1 or time() - process_start_time_seconds{job=~\"$job\"} < 900)))[$__interval:1m] offset -$__interval) * 0) / ((sum_over_time((sum by (key, group, name) (gatus_results_total{job=~\"$job\",group=~\"$group\",name=~\"$endpoint\",success=\"true\"} - gatus_results_total{job=~\"$job\",group=~\"$group\",name=~\"$endpoint\",success=\"true\"} offset 1m >= 0 or gatus_results_total{job=~\"$job\",group=~\"$group\",name=~\"$endpoint\",success=\"true\"} < gatus_results_total{job=~\"$job\",group=~\"$group\",name=~\"$endpoint\",success=\"true\"} offset 1m or (gatus_results_total{job=~\"$job\",group=~\"$group\",name=~\"$endpoint\",success=\"true\"} unless gatus_results_total{job=~\"$job\",group=~\"$group\",name=~\"$endpoint\",success=\"true\"} offset 1m) and on (job, instance) (up{job=~\"$job\"} offset 1m == 1 or time() - process_start_time_seconds{job=~\"$job\"} < 900)))[$__interval:1m] offset -$__interval) or sum_over_time((sum by (key, group, name) (gatus_results_total{job=~\"$job\",group=~\"$group\",name=~\"$endpoint\",success=\"false\"} - gatus_results_total{job=~\"$job\",group=~\"$group\",name=~\"$endpoint\",success=\"false\"} offset 1m >= 0 or gatus_results_total{job=~\"$job\",group=~\"$group\",name=~\"$endpoint\",success=\"false\"} < gatus_results_total{job=~\"$job\",group=~\"$group\",name=~\"$endpoint\",success=\"false\"} offset 1m or (gatus_results_total{job=~\"$job\",group=~\"$group\",name=~\"$endpoint\",success=\"false\"} unless gatus_results_total{job=~\"$job\",group=~\"$group\",name=~\"$endpoint\",success=\"false\"} offset 1m) and on (job, instance) (up{job=~\"$job\"} offset 1m == 1 or time() - process_start_time_seconds{job=~\"$job\"} < 900)))[$__interval:1m] offset -$__interval) * 0) + (sum_over_time((sum by (key, group, name) (gatus_results_total{job=~\"$job\",group=~\"$group\",name=~\"$endpoint\",success=\"false\"} - gatus_results_total{job=~\"$job\",group=~\"$group\",name=~\"$endpoint\",success=\"false\"} offset 1m >= 0 or gatus_results_total{job=~\"$job\",group=~\"$group\",name=~\"$endpoint\",success=\"false\"} < gatus_results_total{job=~\"$job\",group=~\"$group\",name=~\"$endpoint\",success=\"false\"} offset 1m or (gatus_results_total{job=~\"$job\",group=~\"$group\",name=~\"$endpoint\",success=\"false\"} unless gatus_results_total{job=~\"$job\",group=~\"$group\",name=~\"$endpoint\",success=\"false\"} offset 1m) and on (job, instance) (up{job=~\"$job\"} offset 1m == 1 or time() - process_start_time_seconds{job=~\"$job\"} < 900)))[$__interval:1m] offset -$__interval) or sum_over_time((sum by (key, group, name) (gatus_results_total{job=~\"$job\",group=~\"$group\",name=~\"$endpoint\",success=\"true\"} - gatus_results_total{job=~\"$job\",group=~\"$group\",name=~\"$endpoint\",success=\"true\"} offset 1m >= 0 or gatus_results_total{job=~\"$job\",group=~\"$group\",name=~\"$endpoint\",success=\"true\"} < gatus_results_total{job=~\"$job\",group=~\"$group\",name=~\"$endpoint\",success=\"true\"} offset 1m or (gatus_results_total{job=~\"$job\",group=~\"$group\",name=~\"$endpoint\",success=\"true\"} unless gatus_results_total{job=~\"$job\",group=~\"$group\",name=~\"$endpoint\",success=\"true\"} offset 1m) and on (job, instance) (up{job=~\"$job\"} offset 1m == 1 or time() - process_start_time_seconds{job=~\"$job\"} < 900)))[$__interval:1m] offset -$__interval) * 0)), \"endpoint_name\", \" \u00b7 \", \"group\", \"name\"), \"endpoint_name\", \"$1\", \"endpoint_name\", \" \u00b7 (.+)\")",
-          "legendFormat": "{{endpoint_name}}",
+          "expr": "sum by (group, name) (sum_over_time(gatus_results_endpoint_success{job=~\"$job\",group=~\"$group\",name=~\"$endpoint\"}[$__interval] offset -$__interval)) / sum by (group, name) (count_over_time(gatus_results_endpoint_success{job=~\"$job\",group=~\"$group\",name=~\"$endpoint\"}[$__interval] offset -$__interval))",
+          "legendFormat": "{{group}} {{name}}",
           "range": true,
           "instant": false,
           "refId": "A"
@@ -732,8 +733,8 @@
             "uid": "${datasource}"
           },
           "editorMode": "code",
-          "expr": "sort_desc(topk(10, label_replace(label_join(sum_over_time((sum by (key, group, name) (gatus_results_total{job=~\"$job\",group=~\"$group\",name=~\"$endpoint\",success=\"false\"} - gatus_results_total{job=~\"$job\",group=~\"$group\",name=~\"$endpoint\",success=\"false\"} offset 1m >= 0 or gatus_results_total{job=~\"$job\",group=~\"$group\",name=~\"$endpoint\",success=\"false\"} < gatus_results_total{job=~\"$job\",group=~\"$group\",name=~\"$endpoint\",success=\"false\"} offset 1m or (gatus_results_total{job=~\"$job\",group=~\"$group\",name=~\"$endpoint\",success=\"false\"} unless gatus_results_total{job=~\"$job\",group=~\"$group\",name=~\"$endpoint\",success=\"false\"} offset 1m) and on (job, instance) (up{job=~\"$job\"} offset 1m == 1 or time() - process_start_time_seconds{job=~\"$job\"} < 900)))[$__range:1m]), \"endpoint_name\", \" \u00b7 \", \"group\", \"name\"), \"endpoint_name\", \"$1\", \"endpoint_name\", \" \u00b7 (.+)\") > 0))",
-          "legendFormat": "{{endpoint_name}}",
+          "expr": "sort_desc(topk(10, sum_over_time((sum by (key, group, name) (gatus_results_total{job=~\"$job\",group=~\"$group\",name=~\"$endpoint\",success=\"false\"} - gatus_results_total{job=~\"$job\",group=~\"$group\",name=~\"$endpoint\",success=\"false\"} offset 1m >= 0 or gatus_results_total{job=~\"$job\",group=~\"$group\",name=~\"$endpoint\",success=\"false\"} < gatus_results_total{job=~\"$job\",group=~\"$group\",name=~\"$endpoint\",success=\"false\"} offset 1m or (gatus_results_total{job=~\"$job\",group=~\"$group\",name=~\"$endpoint\",success=\"false\"} unless gatus_results_total{job=~\"$job\",group=~\"$group\",name=~\"$endpoint\",success=\"false\"} offset 1m) and on (job, instance) (up{job=~\"$job\"} offset 1m == 1 or time() - process_start_time_seconds{job=~\"$job\"} < 900)))[$__range:1m]) > 0))",
+          "legendFormat": "{{group}} {{name}}",
           "range": false,
           "instant": true,
           "refId": "A"
@@ -761,7 +762,7 @@
           "min": 0,
           "mappings": [],
           "decimals": 0,
-          "displayName": "${__field.labels.endpoint_name}",
+          "displayName": "${__field.labels.group} ${__field.labels.name}",
           "noValue": "No failures",
           "links": [
             {
@@ -889,8 +890,8 @@
             "uid": "${datasource}"
           },
           "editorMode": "code",
-          "expr": "label_replace(label_join(sum by (key, group, name) (sum_over_time((gatus_results_duration_seconds{job=~\"$job\",group=~\"$group\",name=~\"$endpoint\",type!=\"UNKNOWN\"} and gatus_results_endpoint_success{job=~\"$job\",group=~\"$group\",name=~\"$endpoint\"} == 1)[$__interval:30s] offset -$__interval)) / sum by (key, group, name) (count_over_time((gatus_results_duration_seconds{job=~\"$job\",group=~\"$group\",name=~\"$endpoint\",type!=\"UNKNOWN\"} and gatus_results_endpoint_success{job=~\"$job\",group=~\"$group\",name=~\"$endpoint\"} == 1)[$__interval:30s] offset -$__interval)), \"endpoint_name\", \" \u00b7 \", \"group\", \"name\"), \"endpoint_name\", \"$1\", \"endpoint_name\", \" \u00b7 (.+)\")",
-          "legendFormat": "{{endpoint_name}}",
+          "expr": "avg_over_time((avg by (group, name) (gatus_results_duration_seconds{job=~\"$job\",group=~\"$group\",name=~\"$endpoint\",type!=\"UNKNOWN\"} and gatus_results_endpoint_success{job=~\"$job\",group=~\"$group\",name=~\"$endpoint\"} == 1))[$__interval:1m] offset -$__interval)",
+          "legendFormat": "{{group}} {{name}}",
           "range": true,
           "instant": false,
           "refId": "A"
@@ -925,8 +926,8 @@
             "uid": "${datasource}"
           },
           "editorMode": "code",
-          "expr": "sort_desc(topk(10, label_replace(label_join(sum by (key, group, name) (sum_over_time((gatus_results_duration_seconds{job=~\"$job\",group=~\"$group\",name=~\"$endpoint\",type!=\"UNKNOWN\"} and gatus_results_endpoint_success{job=~\"$job\",group=~\"$group\",name=~\"$endpoint\"} == 1)[$__range:30s])) / sum by (key, group, name) (count_over_time((gatus_results_duration_seconds{job=~\"$job\",group=~\"$group\",name=~\"$endpoint\",type!=\"UNKNOWN\"} and gatus_results_endpoint_success{job=~\"$job\",group=~\"$group\",name=~\"$endpoint\"} == 1)[$__range:30s])), \"endpoint_name\", \" \u00b7 \", \"group\", \"name\"), \"endpoint_name\", \"$1\", \"endpoint_name\", \" \u00b7 (.+)\")))",
-          "legendFormat": "{{endpoint_name}}",
+          "expr": "sort_desc(topk(10, avg_over_time((avg by (group, name) (gatus_results_duration_seconds{job=~\"$job\",group=~\"$group\",name=~\"$endpoint\",type!=\"UNKNOWN\"} and gatus_results_endpoint_success{job=~\"$job\",group=~\"$group\",name=~\"$endpoint\"} == 1))[$__range:1m])))",
+          "legendFormat": "{{group}} {{name}}",
           "range": false,
           "instant": true,
           "refId": "A"
@@ -949,7 +950,7 @@
           "unit": "s",
           "min": 0,
           "mappings": [],
-          "displayName": "${__field.labels.endpoint_name}",
+          "displayName": "${__field.labels.group} ${__field.labels.name}",
           "noValue": "No passing checks",
           "links": [
             {
@@ -990,7 +991,7 @@
     },
     {
       "type": "row",
-      "title": "Availability \u00b7 ongoing outages & failures per hour",
+      "title": "Availability \u00b7 ongoing outages, failures per hour & error budget",
       "collapsed": true,
       "id": 21,
       "gridPos": {
@@ -1022,8 +1023,8 @@
                 "uid": "${datasource}"
               },
               "editorMode": "code",
-              "expr": "sort_desc(topk(10, label_replace(label_join(time() - (max by (key, group, name) (max_over_time(timestamp(gatus_results_endpoint_success{job=~\"$job\",group=~\"$group\",name=~\"$endpoint\"} == 1)[7d:1m])) or min by (key, group, name) (min_over_time(timestamp(gatus_results_endpoint_success{job=~\"$job\",group=~\"$group\",name=~\"$endpoint\"})[7d:1m]))) and on (key, group, name) (max by (key, group, name) (gatus_results_endpoint_success{job=~\"$job\",group=~\"$group\",name=~\"$endpoint\"}) == 0), \"endpoint_name\", \" \u00b7 \", \"group\", \"name\"), \"endpoint_name\", \"$1\", \"endpoint_name\", \" \u00b7 (.+)\")))",
-              "legendFormat": "{{endpoint_name}}",
+              "expr": "sort_desc(topk(10, time() - (max by (group, name) (max_over_time(timestamp(gatus_results_endpoint_success{job=~\"$job\",group=~\"$group\",name=~\"$endpoint\"} == 1)[7d:1m])) or min by (group, name) (min_over_time(timestamp(gatus_results_endpoint_success{job=~\"$job\",group=~\"$group\",name=~\"$endpoint\"})[7d:1m]))) and max by (group, name) (gatus_results_endpoint_success{job=~\"$job\",group=~\"$group\",name=~\"$endpoint\"}) == 0))",
+              "legendFormat": "{{group}} {{name}}",
               "range": false,
               "instant": true,
               "refId": "A"
@@ -1050,7 +1051,7 @@
               "unit": "s",
               "min": 0,
               "mappings": [],
-              "displayName": "${__field.labels.endpoint_name}",
+              "displayName": "${__field.labels.group} ${__field.labels.name}",
               "noValue": "All healthy",
               "links": [
                 {
@@ -1240,6 +1241,197 @@
             }
           },
           "interval": "1h"
+        },
+        {
+          "type": "stat",
+          "title": "Budget left",
+          "description": "Share of the failures a 99.9% target allows that is still unused in the selected range.",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${datasource}"
+          },
+          "id": 26,
+          "gridPos": {
+            "w": 8,
+            "h": 8,
+            "x": 0,
+            "y": 37
+          },
+          "targets": [
+            {
+              "datasource": {
+                "type": "prometheus",
+                "uid": "${datasource}"
+              },
+              "editorMode": "code",
+              "expr": "1 - (1 - avg(sum by (group, name) (sum_over_time(gatus_results_endpoint_success{job=~\"$job\",group=~\"$group\",name=~\"$endpoint\"}[$__range])) / sum by (group, name) (count_over_time(gatus_results_endpoint_success{job=~\"$job\",group=~\"$group\",name=~\"$endpoint\"}[$__range])))) / 0.001",
+              "legendFormat": "",
+              "range": false,
+              "instant": true,
+              "refId": "A"
+            }
+          ],
+          "fieldConfig": {
+            "defaults": {
+              "color": {
+                "mode": "thresholds"
+              },
+              "thresholds": {
+                "mode": "absolute",
+                "steps": [
+                  {
+                    "color": "red",
+                    "value": null
+                  },
+                  {
+                    "color": "yellow",
+                    "value": 0
+                  },
+                  {
+                    "color": "green",
+                    "value": 0.5
+                  }
+                ]
+              },
+              "unit": "percentunit",
+              "mappings": [],
+              "decimals": 0
+            },
+            "overrides": []
+          },
+          "options": {
+            "colorMode": "value",
+            "graphMode": "none",
+            "justifyMode": "auto",
+            "orientation": "auto",
+            "percentChangeColorMode": "standard",
+            "reduceOptions": {
+              "calcs": [
+                "lastNotNull"
+              ],
+              "fields": "",
+              "values": false
+            },
+            "showPercentChange": false,
+            "textMode": "value",
+            "wideLayout": true,
+            "text": {
+              "titleSize": 13,
+              "valueSize": 30
+            }
+          }
+        },
+        {
+          "type": "timeseries",
+          "title": "Burn rate per hour",
+          "description": "Share of failed checks each hour, divided by the share a 99.9% target allows. Above 1 is too many.",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${datasource}"
+          },
+          "id": 25,
+          "gridPos": {
+            "w": 16,
+            "h": 8,
+            "x": 8,
+            "y": 37
+          },
+          "targets": [
+            {
+              "datasource": {
+                "type": "prometheus",
+                "uid": "${datasource}"
+              },
+              "editorMode": "code",
+              "expr": "(1 - avg(sum by (group, name) (sum_over_time(gatus_results_endpoint_success{job=~\"$job\",group=~\"$group\",name=~\"$endpoint\"}[$__interval] offset -$__interval)) / sum by (group, name) (count_over_time(gatus_results_endpoint_success{job=~\"$job\",group=~\"$group\",name=~\"$endpoint\"}[$__interval] offset -$__interval)))) / 0.001",
+              "legendFormat": "Burn rate",
+              "range": true,
+              "instant": false,
+              "refId": "A"
+            }
+          ],
+          "fieldConfig": {
+            "defaults": {
+              "color": {
+                "mode": "thresholds"
+              },
+              "custom": {
+                "axisBorderShow": false,
+                "axisCenteredZero": false,
+                "axisColorMode": "text",
+                "axisLabel": "",
+                "axisPlacement": "auto",
+                "barAlignment": 1,
+                "barWidthFactor": 0.8,
+                "drawStyle": "bars",
+                "fillOpacity": 85,
+                "gradientMode": "scheme",
+                "hideFrom": {
+                  "legend": false,
+                  "tooltip": false,
+                  "viz": false
+                },
+                "insertNulls": false,
+                "lineInterpolation": "linear",
+                "lineWidth": 1,
+                "pointSize": 4,
+                "scaleDistribution": {
+                  "type": "linear"
+                },
+                "showPoints": "never",
+                "spanNulls": false,
+                "stacking": {
+                  "group": "A",
+                  "mode": "none"
+                },
+                "thresholdsStyle": {
+                  "mode": "dashed"
+                },
+                "axisSoftMin": 0
+              },
+              "unit": "short",
+              "thresholds": {
+                "mode": "absolute",
+                "steps": [
+                  {
+                    "color": "green",
+                    "value": null
+                  },
+                  {
+                    "color": "yellow",
+                    "value": 1
+                  },
+                  {
+                    "color": "red",
+                    "value": 6
+                  },
+                  {
+                    "color": "dark-red",
+                    "value": 14.4
+                  }
+                ]
+              },
+              "decimals": 1,
+              "noValue": "No checks"
+            },
+            "overrides": []
+          },
+          "options": {
+            "legend": {
+              "calcs": [
+                "mean"
+              ],
+              "displayMode": "list",
+              "placement": "bottom",
+              "showLegend": true
+            },
+            "tooltip": {
+              "hideZeros": true,
+              "mode": "multi",
+              "sort": "desc"
+            }
+          },
+          "interval": "1h"
         }
       ]
     },
@@ -1277,8 +1469,8 @@
                 "uid": "${datasource}"
               },
               "editorMode": "code",
-              "expr": "label_replace(label_join(sum by (key, group, name) (sum_over_time((gatus_results_duration_seconds{job=~\"$job\",group=~\"$group\",name=~\"$endpoint\",type!=\"UNKNOWN\"} and gatus_results_endpoint_success{job=~\"$job\",group=~\"$group\",name=~\"$endpoint\"} == 1)[$__rate_interval:30s])) / sum by (key, group, name) (count_over_time((gatus_results_duration_seconds{job=~\"$job\",group=~\"$group\",name=~\"$endpoint\",type!=\"UNKNOWN\"} and gatus_results_endpoint_success{job=~\"$job\",group=~\"$group\",name=~\"$endpoint\"} == 1)[$__rate_interval:30s])), \"endpoint_name\", \" \u00b7 \", \"group\", \"name\"), \"endpoint_name\", \"$1\", \"endpoint_name\", \" \u00b7 (.+)\")",
-              "legendFormat": "{{endpoint_name}}",
+              "expr": "avg by (group, name) (gatus_results_duration_seconds{job=~\"$job\",group=~\"$group\",name=~\"$endpoint\",type!=\"UNKNOWN\"} and gatus_results_endpoint_success{job=~\"$job\",group=~\"$group\",name=~\"$endpoint\"} == 1)",
+              "legendFormat": "{{group}} {{name}}",
               "range": true,
               "instant": false,
               "refId": "A"
@@ -1576,8 +1768,8 @@
                 "uid": "${datasource}"
               },
               "editorMode": "code",
-              "expr": "sort(bottomk(10, label_replace(label_join(min by (key, group, name) (gatus_results_certificate_expiration_seconds{job=~\"$job\",group=~\"$group\",name=~\"$endpoint\"}), \"endpoint_name\", \" \u00b7 \", \"group\", \"name\"), \"endpoint_name\", \"$1\", \"endpoint_name\", \" \u00b7 (.+)\") / 86400))",
-              "legendFormat": "{{endpoint_name}}",
+              "expr": "sort(bottomk(10, min by (group, name) (gatus_results_certificate_expiration_seconds{job=~\"$job\",group=~\"$group\",name=~\"$endpoint\"}) / 86400))",
+              "legendFormat": "{{group}} {{name}}",
               "range": false,
               "instant": true,
               "refId": "A"
@@ -1613,7 +1805,7 @@
               "min": 0,
               "mappings": [],
               "decimals": 0,
-              "displayName": "${__field.labels.endpoint_name}",
+              "displayName": "${__field.labels.group} ${__field.labels.name}",
               "noValue": "No certificate checks"
             },
             "overrides": []
@@ -1668,8 +1860,8 @@
                 "uid": "${datasource}"
               },
               "editorMode": "code",
-              "expr": "sort(bottomk(10, label_replace(label_join(min by (key, group, name) (gatus_results_domain_expiration_seconds{job=~\"$job\",group=~\"$group\",name=~\"$endpoint\"}), \"endpoint_name\", \" \u00b7 \", \"group\", \"name\"), \"endpoint_name\", \"$1\", \"endpoint_name\", \" \u00b7 (.+)\") / 86400))",
-              "legendFormat": "{{endpoint_name}}",
+              "expr": "sort(bottomk(10, min by (group, name) (gatus_results_domain_expiration_seconds{job=~\"$job\",group=~\"$group\",name=~\"$endpoint\"}) / 86400))",
+              "legendFormat": "{{group}} {{name}}",
               "range": false,
               "instant": true,
               "refId": "A"
@@ -1705,7 +1897,7 @@
               "min": 0,
               "mappings": [],
               "decimals": 0,
-              "displayName": "${__field.labels.endpoint_name}",
+              "displayName": "${__field.labels.group} ${__field.labels.name}",
               "noValue": "No domain checks"
             },
             "overrides": []
@@ -1774,8 +1966,8 @@
                 "uid": "${datasource}"
               },
               "editorMode": "code",
-              "expr": "label_replace(sum by (pod) (rate(process_cpu_seconds_total{job=~\"$job\"}[$__rate_interval])), \"instance_name\", \"$1 \u00b7 $2\", \"pod\", \"(.+)-[a-z0-9]+-([a-z0-9]+)\")",
-              "legendFormat": "{{instance_name}}",
+              "expr": "sum by (pod) (rate(process_cpu_seconds_total{job=~\"$job\"}[$__rate_interval]))",
+              "legendFormat": "{{pod}}",
               "range": true,
               "instant": false,
               "refId": "A"
@@ -1869,8 +2061,8 @@
                 "uid": "${datasource}"
               },
               "editorMode": "code",
-              "expr": "label_replace(sum by (pod) (process_resident_memory_bytes{job=~\"$job\"}), \"instance_name\", \"$1 \u00b7 $2\", \"pod\", \"(.+)-[a-z0-9]+-([a-z0-9]+)\")",
-              "legendFormat": "{{instance_name}}",
+              "expr": "sum by (pod) (process_resident_memory_bytes{job=~\"$job\"})",
+              "legendFormat": "{{pod}}",
               "range": true,
               "instant": false,
               "refId": "A"

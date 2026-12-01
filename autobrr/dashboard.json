@@ -221,7 +221,7 @@
     {
       "type": "stat",
       "title": "Last announce",
-      "description": "Time since the newest announce on any IRC channel. A long gap means announces aren't arriving.",
+      "description": "Time since the newest announce on any IRC channel. A long gap means announces are not arriving.",
       "datasource": {
         "type": "prometheus",
         "uid": "${datasource}"
@@ -519,7 +519,7 @@
     {
       "type": "stat",
       "title": "Grab rate",
-      "description": "Share of pushes grabbed in the selected range. Arrs reject releases they already have or don't want.",
+      "description": "Share of pushes grabbed in the selected range. Arrs reject releases they already have or do not want.",
       "datasource": {
         "type": "prometheus",
         "uid": "${datasource}"

@@ -12,3 +12,4 @@ Adds to the root AGENTS.md. Verified metric traps (Gatus v5, 2026-10-06):
 - Every Gatus restart starts new series. Pool durations across pods with `sum_over_time / count_over_time`; a per-pod `avg_over_time` lets one slow check on a short-lived pod top the ranking.
 - `resets(endpoint_success[R])` counts up-to-down transitions. An outage that begins with a Gatus restart isn't counted, because the new series starts at 0.
 - The kube scrape adds an `endpoint` label (the port name); the dashboard's endpoint variable filters `name`.
+- Uptime reads `endpoint_success` samples pooled across pods (`sum_over_time / count_over_time`); it matches the counter-based share within 0.01 %. Failure counts stay on the counters: on the gauge, a 7-day downtime figure came out between 45 and 104 minutes for 68 failed checks, depending on the sampling.
