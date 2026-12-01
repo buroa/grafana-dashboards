@@ -16,6 +16,8 @@ Collapsed rows:
 - **Compression · savings & misses:** bytes saved and why responses were not compressed.
 - **Connections · HTTP/3 closes, UDP drops & limits:** QUIC close reasons, dropped datagrams and connection or request limits hit.
 
+The timed out, cancelled and failed request panels link to **Envoy Gateway / Upstream**.
+
 Companion dashboards: **Envoy Gateway / Overview** and **Envoy Gateway / Upstream**.
 
 ## Requirements

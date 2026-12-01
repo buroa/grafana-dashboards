@@ -14,6 +14,8 @@ Collapsed rows:
 - **Quality · start time by client, stalls by client & delivery:** which app family starts slowly, and which apps and delivery methods stall.
 - **Playback · clients & dropped streams:** plays by app family and streams the server closed on an unresponsive player.
 
+The `client` variable filters start time, stalls and plays, and clicking an app family selects it.
+
 Note: start time, stalls and plays come from what the Silo apps report after playback. Jellyfin-compatible clients do not report them, and Throughput counts original-file streams only.
 
 Companion dashboards: **Silo / Server** and **Silo / Transcode**.

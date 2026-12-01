@@ -154,7 +154,13 @@
           },
           "unit": "short",
           "mappings": [],
-          "decimals": 0
+          "decimals": 0,
+          "links": [
+            {
+              "title": "Show backends in Upstream",
+              "url": "/d/envoy-gateway-upstream?${__url_time_range}&${datasource:queryparam}&${gateway:queryparam}"
+            }
+          ]
         },
         "overrides": []
       },
@@ -226,7 +232,13 @@
           },
           "unit": "short",
           "mappings": [],
-          "decimals": 0
+          "decimals": 0,
+          "links": [
+            {
+              "title": "Show backends in Upstream",
+              "url": "/d/envoy-gateway-upstream?${__url_time_range}&${datasource:queryparam}&${gateway:queryparam}"
+            }
+          ]
         },
         "overrides": []
       },
@@ -815,7 +827,13 @@
               }
             ]
           },
-          "decimals": 0
+          "decimals": 0,
+          "links": [
+            {
+              "title": "Show backends in Upstream",
+              "url": "/d/envoy-gateway-upstream?${__url_time_range}&${datasource:queryparam}&${gateway:queryparam}"
+            }
+          ]
         },
         "overrides": [
           {
@@ -2342,7 +2360,7 @@
         {
           "type": "timeseries",
           "title": "Compression outcomes per hour",
-          "description": "Compressed, or why not: too small, the client didn't ask for an encoding Envoy offers, or content type and headers.",
+          "description": "Compressed, or why not: too small, the client did not ask for an encoding Envoy offers, or content type and headers.",
           "datasource": {
             "type": "prometheus",
             "uid": "${datasource}"

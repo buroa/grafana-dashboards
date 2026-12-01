@@ -11,7 +11,7 @@ Cloudflare Tunnel (cloudflared): tunnel status, request outcomes, throughput, re
 The top row shows tunnel health, success rate, requests, requests not completed, bytes relayed and reconnects. Below it, requests per hour, throughput, requests in flight and edge connections per replica.
 
 Collapsed rows:
-- **Traffic · error codes:** errors by status code.
+- **Traffic · error codes & burn rate:** errors by status code, and server errors against a 99.9% target.
 - **Tunnel · round-trip time, locations & control calls:** edge RTT (QUIC transport only), connected Cloudflare locations and control-plane RPCs.
 - **Runtime · CPU, memory & goroutines:** cloudflared CPU, memory and goroutines.
 
@@ -24,9 +24,9 @@ Note: requests not completed are usually visitors closing the page or seeking in
 
 ## Collapsed rows
 
-### Traffic · error codes
+### Traffic · error codes & burn rate
 
-![Traffic · error codes](2-traffic-error-codes.png)
+![Traffic · error codes & burn rate](2-traffic-error-codes.png)
 
 ### Tunnel · round-trip time, locations & control calls
 

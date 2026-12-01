@@ -81,7 +81,8 @@
             28,
             33,
             34,
-            35
+            35,
+            36
           ]
         }
       }
@@ -131,7 +132,7 @@
             "uid": "${datasource}"
           },
           "editorMode": "code",
-          "expr": "(sum(((increase(streamapp_apiv2_requests_total{job=~\"$job\",status_class=~\"5xx|aborted\"}[$__range]) > (last_over_time(streamapp_apiv2_requests_total{job=~\"$job\",status_class=~\"5xx|aborted\"}[$__range]) - (streamapp_apiv2_requests_total{job=~\"$job\",status_class=~\"5xx|aborted\"} offset $__range or last_over_time(streamapp_apiv2_requests_total{job=~\"$job\",status_class=~\"5xx|aborted\"}[$__range]) * 0))) or (last_over_time(streamapp_apiv2_requests_total{job=~\"$job\",status_class=~\"5xx|aborted\"}[$__range]) - (streamapp_apiv2_requests_total{job=~\"$job\",status_class=~\"5xx|aborted\"} offset $__range or last_over_time(streamapp_apiv2_requests_total{job=~\"$job\",status_class=~\"5xx|aborted\"}[$__range]) * 0)) or increase(streamapp_apiv2_requests_total{job=~\"$job\",status_class=~\"5xx|aborted\"}[$__range]))) or vector(0)) / (sum(((increase(streamapp_apiv2_requests_total{job=~\"$job\"}[$__range]) > (last_over_time(streamapp_apiv2_requests_total{job=~\"$job\"}[$__range]) - (streamapp_apiv2_requests_total{job=~\"$job\"} offset $__range or last_over_time(streamapp_apiv2_requests_total{job=~\"$job\"}[$__range]) * 0))) or (last_over_time(streamapp_apiv2_requests_total{job=~\"$job\"}[$__range]) - (streamapp_apiv2_requests_total{job=~\"$job\"} offset $__range or last_over_time(streamapp_apiv2_requests_total{job=~\"$job\"}[$__range]) * 0)) or increase(streamapp_apiv2_requests_total{job=~\"$job\"}[$__range]))) > 0)",
+          "expr": "(sum(((increase(streamapp_apiv2_requests_total{job=~\"$job\",operation_id=~\"$operation\",status_class=~\"5xx|aborted\"}[$__range]) > (last_over_time(streamapp_apiv2_requests_total{job=~\"$job\",operation_id=~\"$operation\",status_class=~\"5xx|aborted\"}[$__range]) - (streamapp_apiv2_requests_total{job=~\"$job\",operation_id=~\"$operation\",status_class=~\"5xx|aborted\"} offset $__range or last_over_time(streamapp_apiv2_requests_total{job=~\"$job\",operation_id=~\"$operation\",status_class=~\"5xx|aborted\"}[$__range]) * 0))) or (last_over_time(streamapp_apiv2_requests_total{job=~\"$job\",operation_id=~\"$operation\",status_class=~\"5xx|aborted\"}[$__range]) - (streamapp_apiv2_requests_total{job=~\"$job\",operation_id=~\"$operation\",status_class=~\"5xx|aborted\"} offset $__range or last_over_time(streamapp_apiv2_requests_total{job=~\"$job\",operation_id=~\"$operation\",status_class=~\"5xx|aborted\"}[$__range]) * 0)) or increase(streamapp_apiv2_requests_total{job=~\"$job\",operation_id=~\"$operation\",status_class=~\"5xx|aborted\"}[$__range]))) or vector(0)) / (sum(((increase(streamapp_apiv2_requests_total{job=~\"$job\",operation_id=~\"$operation\"}[$__range]) > (last_over_time(streamapp_apiv2_requests_total{job=~\"$job\",operation_id=~\"$operation\"}[$__range]) - (streamapp_apiv2_requests_total{job=~\"$job\",operation_id=~\"$operation\"} offset $__range or last_over_time(streamapp_apiv2_requests_total{job=~\"$job\",operation_id=~\"$operation\"}[$__range]) * 0))) or (last_over_time(streamapp_apiv2_requests_total{job=~\"$job\",operation_id=~\"$operation\"}[$__range]) - (streamapp_apiv2_requests_total{job=~\"$job\",operation_id=~\"$operation\"} offset $__range or last_over_time(streamapp_apiv2_requests_total{job=~\"$job\",operation_id=~\"$operation\"}[$__range]) * 0)) or increase(streamapp_apiv2_requests_total{job=~\"$job\",operation_id=~\"$operation\"}[$__range]))) > 0)",
           "legendFormat": "",
           "range": false,
           "instant": true,
@@ -211,7 +212,7 @@
             "uid": "${datasource}"
           },
           "editorMode": "code",
-          "expr": "sum (((increase(streamapp_apiv2_request_duration_seconds_sum{job=~\"$job\",operation_id!~\"connect.*Socket|getPlaybackMedia|downloadFile\"}[$__range]) > (last_over_time(streamapp_apiv2_request_duration_seconds_sum{job=~\"$job\",operation_id!~\"connect.*Socket|getPlaybackMedia|downloadFile\"}[$__range]) - (streamapp_apiv2_request_duration_seconds_sum{job=~\"$job\",operation_id!~\"connect.*Socket|getPlaybackMedia|downloadFile\"} offset $__range or last_over_time(streamapp_apiv2_request_duration_seconds_sum{job=~\"$job\",operation_id!~\"connect.*Socket|getPlaybackMedia|downloadFile\"}[$__range]) * 0))) or (last_over_time(streamapp_apiv2_request_duration_seconds_sum{job=~\"$job\",operation_id!~\"connect.*Socket|getPlaybackMedia|downloadFile\"}[$__range]) - (streamapp_apiv2_request_duration_seconds_sum{job=~\"$job\",operation_id!~\"connect.*Socket|getPlaybackMedia|downloadFile\"} offset $__range or last_over_time(streamapp_apiv2_request_duration_seconds_sum{job=~\"$job\",operation_id!~\"connect.*Socket|getPlaybackMedia|downloadFile\"}[$__range]) * 0)) or increase(streamapp_apiv2_request_duration_seconds_sum{job=~\"$job\",operation_id!~\"connect.*Socket|getPlaybackMedia|downloadFile\"}[$__range]))) / (sum (((increase(streamapp_apiv2_request_duration_seconds_count{job=~\"$job\",operation_id!~\"connect.*Socket|getPlaybackMedia|downloadFile\"}[$__range]) > (last_over_time(streamapp_apiv2_request_duration_seconds_count{job=~\"$job\",operation_id!~\"connect.*Socket|getPlaybackMedia|downloadFile\"}[$__range]) - (streamapp_apiv2_request_duration_seconds_count{job=~\"$job\",operation_id!~\"connect.*Socket|getPlaybackMedia|downloadFile\"} offset $__range or last_over_time(streamapp_apiv2_request_duration_seconds_count{job=~\"$job\",operation_id!~\"connect.*Socket|getPlaybackMedia|downloadFile\"}[$__range]) * 0))) or (last_over_time(streamapp_apiv2_request_duration_seconds_count{job=~\"$job\",operation_id!~\"connect.*Socket|getPlaybackMedia|downloadFile\"}[$__range]) - (streamapp_apiv2_request_duration_seconds_count{job=~\"$job\",operation_id!~\"connect.*Socket|getPlaybackMedia|downloadFile\"} offset $__range or last_over_time(streamapp_apiv2_request_duration_seconds_count{job=~\"$job\",operation_id!~\"connect.*Socket|getPlaybackMedia|downloadFile\"}[$__range]) * 0)) or increase(streamapp_apiv2_request_duration_seconds_count{job=~\"$job\",operation_id!~\"connect.*Socket|getPlaybackMedia|downloadFile\"}[$__range]))) > 0)",
+          "expr": "sum(((increase(streamapp_apiv2_request_duration_seconds_sum{job=~\"$job\",operation_id=~\"$operation\",operation_id!~\"connect.*Socket|getPlaybackMedia|downloadFile\"}[$__range]) > (last_over_time(streamapp_apiv2_request_duration_seconds_sum{job=~\"$job\",operation_id=~\"$operation\",operation_id!~\"connect.*Socket|getPlaybackMedia|downloadFile\"}[$__range]) - (streamapp_apiv2_request_duration_seconds_sum{job=~\"$job\",operation_id=~\"$operation\",operation_id!~\"connect.*Socket|getPlaybackMedia|downloadFile\"} offset $__range or last_over_time(streamapp_apiv2_request_duration_seconds_sum{job=~\"$job\",operation_id=~\"$operation\",operation_id!~\"connect.*Socket|getPlaybackMedia|downloadFile\"}[$__range]) * 0))) or (last_over_time(streamapp_apiv2_request_duration_seconds_sum{job=~\"$job\",operation_id=~\"$operation\",operation_id!~\"connect.*Socket|getPlaybackMedia|downloadFile\"}[$__range]) - (streamapp_apiv2_request_duration_seconds_sum{job=~\"$job\",operation_id=~\"$operation\",operation_id!~\"connect.*Socket|getPlaybackMedia|downloadFile\"} offset $__range or last_over_time(streamapp_apiv2_request_duration_seconds_sum{job=~\"$job\",operation_id=~\"$operation\",operation_id!~\"connect.*Socket|getPlaybackMedia|downloadFile\"}[$__range]) * 0)) or increase(streamapp_apiv2_request_duration_seconds_sum{job=~\"$job\",operation_id=~\"$operation\",operation_id!~\"connect.*Socket|getPlaybackMedia|downloadFile\"}[$__range]))) / (sum(((increase(streamapp_apiv2_request_duration_seconds_count{job=~\"$job\",operation_id=~\"$operation\",operation_id!~\"connect.*Socket|getPlaybackMedia|downloadFile\"}[$__range]) > (last_over_time(streamapp_apiv2_request_duration_seconds_count{job=~\"$job\",operation_id=~\"$operation\",operation_id!~\"connect.*Socket|getPlaybackMedia|downloadFile\"}[$__range]) - (streamapp_apiv2_request_duration_seconds_count{job=~\"$job\",operation_id=~\"$operation\",operation_id!~\"connect.*Socket|getPlaybackMedia|downloadFile\"} offset $__range or last_over_time(streamapp_apiv2_request_duration_seconds_count{job=~\"$job\",operation_id=~\"$operation\",operation_id!~\"connect.*Socket|getPlaybackMedia|downloadFile\"}[$__range]) * 0))) or (last_over_time(streamapp_apiv2_request_duration_seconds_count{job=~\"$job\",operation_id=~\"$operation\",operation_id!~\"connect.*Socket|getPlaybackMedia|downloadFile\"}[$__range]) - (streamapp_apiv2_request_duration_seconds_count{job=~\"$job\",operation_id=~\"$operation\",operation_id!~\"connect.*Socket|getPlaybackMedia|downloadFile\"} offset $__range or last_over_time(streamapp_apiv2_request_duration_seconds_count{job=~\"$job\",operation_id=~\"$operation\",operation_id!~\"connect.*Socket|getPlaybackMedia|downloadFile\"}[$__range]) * 0)) or increase(streamapp_apiv2_request_duration_seconds_count{job=~\"$job\",operation_id=~\"$operation\",operation_id!~\"connect.*Socket|getPlaybackMedia|downloadFile\"}[$__range]))) > 0)",
           "legendFormat": "",
           "range": false,
           "instant": true,
@@ -290,7 +291,7 @@
             "uid": "${datasource}"
           },
           "editorMode": "code",
-          "expr": "sum(((increase(streamapp_apiv2_requests_total{job=~\"$job\"}[$__range]) > (last_over_time(streamapp_apiv2_requests_total{job=~\"$job\"}[$__range]) - (streamapp_apiv2_requests_total{job=~\"$job\"} offset $__range or last_over_time(streamapp_apiv2_requests_total{job=~\"$job\"}[$__range]) * 0))) or (last_over_time(streamapp_apiv2_requests_total{job=~\"$job\"}[$__range]) - (streamapp_apiv2_requests_total{job=~\"$job\"} offset $__range or last_over_time(streamapp_apiv2_requests_total{job=~\"$job\"}[$__range]) * 0)) or increase(streamapp_apiv2_requests_total{job=~\"$job\"}[$__range])))",
+          "expr": "sum(((increase(streamapp_apiv2_requests_total{job=~\"$job\",operation_id=~\"$operation\"}[$__range]) > (last_over_time(streamapp_apiv2_requests_total{job=~\"$job\",operation_id=~\"$operation\"}[$__range]) - (streamapp_apiv2_requests_total{job=~\"$job\",operation_id=~\"$operation\"} offset $__range or last_over_time(streamapp_apiv2_requests_total{job=~\"$job\",operation_id=~\"$operation\"}[$__range]) * 0))) or (last_over_time(streamapp_apiv2_requests_total{job=~\"$job\",operation_id=~\"$operation\"}[$__range]) - (streamapp_apiv2_requests_total{job=~\"$job\",operation_id=~\"$operation\"} offset $__range or last_over_time(streamapp_apiv2_requests_total{job=~\"$job\",operation_id=~\"$operation\"}[$__range]) * 0)) or increase(streamapp_apiv2_requests_total{job=~\"$job\",operation_id=~\"$operation\"}[$__range])))",
           "legendFormat": "",
           "range": false,
           "instant": true,
@@ -595,7 +596,7 @@
             "uid": "${datasource}"
           },
           "editorMode": "code",
-          "expr": "sum(((increase(streamapp_apiv2_requests_total{job=~\"$job\",status_class=~\"2xx|3xx\"}[$__interval] offset -$__interval) > (last_over_time(streamapp_apiv2_requests_total{job=~\"$job\",status_class=~\"2xx|3xx\"}[$__interval] offset -$__interval) - (streamapp_apiv2_requests_total{job=~\"$job\",status_class=~\"2xx|3xx\"} or last_over_time(streamapp_apiv2_requests_total{job=~\"$job\",status_class=~\"2xx|3xx\"}[$__interval] offset -$__interval) * 0))) or (last_over_time(streamapp_apiv2_requests_total{job=~\"$job\",status_class=~\"2xx|3xx\"}[$__interval] offset -$__interval) - (streamapp_apiv2_requests_total{job=~\"$job\",status_class=~\"2xx|3xx\"} or last_over_time(streamapp_apiv2_requests_total{job=~\"$job\",status_class=~\"2xx|3xx\"}[$__interval] offset -$__interval) * 0)) or increase(streamapp_apiv2_requests_total{job=~\"$job\",status_class=~\"2xx|3xx\"}[$__interval] offset -$__interval)))",
+          "expr": "sum(((increase(streamapp_apiv2_requests_total{job=~\"$job\",operation_id=~\"$operation\",status_class=~\"2xx|3xx\"}[$__interval] offset -$__interval) > (last_over_time(streamapp_apiv2_requests_total{job=~\"$job\",operation_id=~\"$operation\",status_class=~\"2xx|3xx\"}[$__interval] offset -$__interval) - (streamapp_apiv2_requests_total{job=~\"$job\",operation_id=~\"$operation\",status_class=~\"2xx|3xx\"} or last_over_time(streamapp_apiv2_requests_total{job=~\"$job\",operation_id=~\"$operation\",status_class=~\"2xx|3xx\"}[$__interval] offset -$__interval) * 0))) or (last_over_time(streamapp_apiv2_requests_total{job=~\"$job\",operation_id=~\"$operation\",status_class=~\"2xx|3xx\"}[$__interval] offset -$__interval) - (streamapp_apiv2_requests_total{job=~\"$job\",operation_id=~\"$operation\",status_class=~\"2xx|3xx\"} or last_over_time(streamapp_apiv2_requests_total{job=~\"$job\",operation_id=~\"$operation\",status_class=~\"2xx|3xx\"}[$__interval] offset -$__interval) * 0)) or increase(streamapp_apiv2_requests_total{job=~\"$job\",operation_id=~\"$operation\",status_class=~\"2xx|3xx\"}[$__interval] offset -$__interval)))",
           "legendFormat": "Completed",
           "range": true,
           "instant": false,
@@ -607,7 +608,7 @@
             "uid": "${datasource}"
           },
           "editorMode": "code",
-          "expr": "sum(((increase(streamapp_apiv2_requests_total{job=~\"$job\",status_class=\"hijacked\"}[$__interval] offset -$__interval) > (last_over_time(streamapp_apiv2_requests_total{job=~\"$job\",status_class=\"hijacked\"}[$__interval] offset -$__interval) - (streamapp_apiv2_requests_total{job=~\"$job\",status_class=\"hijacked\"} or last_over_time(streamapp_apiv2_requests_total{job=~\"$job\",status_class=\"hijacked\"}[$__interval] offset -$__interval) * 0))) or (last_over_time(streamapp_apiv2_requests_total{job=~\"$job\",status_class=\"hijacked\"}[$__interval] offset -$__interval) - (streamapp_apiv2_requests_total{job=~\"$job\",status_class=\"hijacked\"} or last_over_time(streamapp_apiv2_requests_total{job=~\"$job\",status_class=\"hijacked\"}[$__interval] offset -$__interval) * 0)) or increase(streamapp_apiv2_requests_total{job=~\"$job\",status_class=\"hijacked\"}[$__interval] offset -$__interval)))",
+          "expr": "sum(((increase(streamapp_apiv2_requests_total{job=~\"$job\",operation_id=~\"$operation\",status_class=\"hijacked\"}[$__interval] offset -$__interval) > (last_over_time(streamapp_apiv2_requests_total{job=~\"$job\",operation_id=~\"$operation\",status_class=\"hijacked\"}[$__interval] offset -$__interval) - (streamapp_apiv2_requests_total{job=~\"$job\",operation_id=~\"$operation\",status_class=\"hijacked\"} or last_over_time(streamapp_apiv2_requests_total{job=~\"$job\",operation_id=~\"$operation\",status_class=\"hijacked\"}[$__interval] offset -$__interval) * 0))) or (last_over_time(streamapp_apiv2_requests_total{job=~\"$job\",operation_id=~\"$operation\",status_class=\"hijacked\"}[$__interval] offset -$__interval) - (streamapp_apiv2_requests_total{job=~\"$job\",operation_id=~\"$operation\",status_class=\"hijacked\"} or last_over_time(streamapp_apiv2_requests_total{job=~\"$job\",operation_id=~\"$operation\",status_class=\"hijacked\"}[$__interval] offset -$__interval) * 0)) or increase(streamapp_apiv2_requests_total{job=~\"$job\",operation_id=~\"$operation\",status_class=\"hijacked\"}[$__interval] offset -$__interval)))",
           "legendFormat": "Sockets",
           "range": true,
           "instant": false,
@@ -619,7 +620,7 @@
             "uid": "${datasource}"
           },
           "editorMode": "code",
-          "expr": "sum(((increase(streamapp_apiv2_requests_total{job=~\"$job\",status_class=\"abandoned\"}[$__interval] offset -$__interval) > (last_over_time(streamapp_apiv2_requests_total{job=~\"$job\",status_class=\"abandoned\"}[$__interval] offset -$__interval) - (streamapp_apiv2_requests_total{job=~\"$job\",status_class=\"abandoned\"} or last_over_time(streamapp_apiv2_requests_total{job=~\"$job\",status_class=\"abandoned\"}[$__interval] offset -$__interval) * 0))) or (last_over_time(streamapp_apiv2_requests_total{job=~\"$job\",status_class=\"abandoned\"}[$__interval] offset -$__interval) - (streamapp_apiv2_requests_total{job=~\"$job\",status_class=\"abandoned\"} or last_over_time(streamapp_apiv2_requests_total{job=~\"$job\",status_class=\"abandoned\"}[$__interval] offset -$__interval) * 0)) or increase(streamapp_apiv2_requests_total{job=~\"$job\",status_class=\"abandoned\"}[$__interval] offset -$__interval)))",
+          "expr": "sum(((increase(streamapp_apiv2_requests_total{job=~\"$job\",operation_id=~\"$operation\",status_class=\"abandoned\"}[$__interval] offset -$__interval) > (last_over_time(streamapp_apiv2_requests_total{job=~\"$job\",operation_id=~\"$operation\",status_class=\"abandoned\"}[$__interval] offset -$__interval) - (streamapp_apiv2_requests_total{job=~\"$job\",operation_id=~\"$operation\",status_class=\"abandoned\"} or last_over_time(streamapp_apiv2_requests_total{job=~\"$job\",operation_id=~\"$operation\",status_class=\"abandoned\"}[$__interval] offset -$__interval) * 0))) or (last_over_time(streamapp_apiv2_requests_total{job=~\"$job\",operation_id=~\"$operation\",status_class=\"abandoned\"}[$__interval] offset -$__interval) - (streamapp_apiv2_requests_total{job=~\"$job\",operation_id=~\"$operation\",status_class=\"abandoned\"} or last_over_time(streamapp_apiv2_requests_total{job=~\"$job\",operation_id=~\"$operation\",status_class=\"abandoned\"}[$__interval] offset -$__interval) * 0)) or increase(streamapp_apiv2_requests_total{job=~\"$job\",operation_id=~\"$operation\",status_class=\"abandoned\"}[$__interval] offset -$__interval)))",
           "legendFormat": "Not completed",
           "range": true,
           "instant": false,
@@ -631,7 +632,7 @@
             "uid": "${datasource}"
           },
           "editorMode": "code",
-          "expr": "sum(((increase(streamapp_apiv2_requests_total{job=~\"$job\",status_class=\"4xx\"}[$__interval] offset -$__interval) > (last_over_time(streamapp_apiv2_requests_total{job=~\"$job\",status_class=\"4xx\"}[$__interval] offset -$__interval) - (streamapp_apiv2_requests_total{job=~\"$job\",status_class=\"4xx\"} or last_over_time(streamapp_apiv2_requests_total{job=~\"$job\",status_class=\"4xx\"}[$__interval] offset -$__interval) * 0))) or (last_over_time(streamapp_apiv2_requests_total{job=~\"$job\",status_class=\"4xx\"}[$__interval] offset -$__interval) - (streamapp_apiv2_requests_total{job=~\"$job\",status_class=\"4xx\"} or last_over_time(streamapp_apiv2_requests_total{job=~\"$job\",status_class=\"4xx\"}[$__interval] offset -$__interval) * 0)) or increase(streamapp_apiv2_requests_total{job=~\"$job\",status_class=\"4xx\"}[$__interval] offset -$__interval)))",
+          "expr": "sum(((increase(streamapp_apiv2_requests_total{job=~\"$job\",operation_id=~\"$operation\",status_class=\"4xx\"}[$__interval] offset -$__interval) > (last_over_time(streamapp_apiv2_requests_total{job=~\"$job\",operation_id=~\"$operation\",status_class=\"4xx\"}[$__interval] offset -$__interval) - (streamapp_apiv2_requests_total{job=~\"$job\",operation_id=~\"$operation\",status_class=\"4xx\"} or last_over_time(streamapp_apiv2_requests_total{job=~\"$job\",operation_id=~\"$operation\",status_class=\"4xx\"}[$__interval] offset -$__interval) * 0))) or (last_over_time(streamapp_apiv2_requests_total{job=~\"$job\",operation_id=~\"$operation\",status_class=\"4xx\"}[$__interval] offset -$__interval) - (streamapp_apiv2_requests_total{job=~\"$job\",operation_id=~\"$operation\",status_class=\"4xx\"} or last_over_time(streamapp_apiv2_requests_total{job=~\"$job\",operation_id=~\"$operation\",status_class=\"4xx\"}[$__interval] offset -$__interval) * 0)) or increase(streamapp_apiv2_requests_total{job=~\"$job\",operation_id=~\"$operation\",status_class=\"4xx\"}[$__interval] offset -$__interval)))",
           "legendFormat": "Client errors",
           "range": true,
           "instant": false,
@@ -643,7 +644,7 @@
             "uid": "${datasource}"
           },
           "editorMode": "code",
-          "expr": "sum(((increase(streamapp_apiv2_requests_total{job=~\"$job\",status_class=~\"5xx|aborted\"}[$__interval] offset -$__interval) > (last_over_time(streamapp_apiv2_requests_total{job=~\"$job\",status_class=~\"5xx|aborted\"}[$__interval] offset -$__interval) - (streamapp_apiv2_requests_total{job=~\"$job\",status_class=~\"5xx|aborted\"} or last_over_time(streamapp_apiv2_requests_total{job=~\"$job\",status_class=~\"5xx|aborted\"}[$__interval] offset -$__interval) * 0))) or (last_over_time(streamapp_apiv2_requests_total{job=~\"$job\",status_class=~\"5xx|aborted\"}[$__interval] offset -$__interval) - (streamapp_apiv2_requests_total{job=~\"$job\",status_class=~\"5xx|aborted\"} or last_over_time(streamapp_apiv2_requests_total{job=~\"$job\",status_class=~\"5xx|aborted\"}[$__interval] offset -$__interval) * 0)) or increase(streamapp_apiv2_requests_total{job=~\"$job\",status_class=~\"5xx|aborted\"}[$__interval] offset -$__interval)))",
+          "expr": "sum(((increase(streamapp_apiv2_requests_total{job=~\"$job\",operation_id=~\"$operation\",status_class=~\"5xx|aborted\"}[$__interval] offset -$__interval) > (last_over_time(streamapp_apiv2_requests_total{job=~\"$job\",operation_id=~\"$operation\",status_class=~\"5xx|aborted\"}[$__interval] offset -$__interval) - (streamapp_apiv2_requests_total{job=~\"$job\",operation_id=~\"$operation\",status_class=~\"5xx|aborted\"} or last_over_time(streamapp_apiv2_requests_total{job=~\"$job\",operation_id=~\"$operation\",status_class=~\"5xx|aborted\"}[$__interval] offset -$__interval) * 0))) or (last_over_time(streamapp_apiv2_requests_total{job=~\"$job\",operation_id=~\"$operation\",status_class=~\"5xx|aborted\"}[$__interval] offset -$__interval) - (streamapp_apiv2_requests_total{job=~\"$job\",operation_id=~\"$operation\",status_class=~\"5xx|aborted\"} or last_over_time(streamapp_apiv2_requests_total{job=~\"$job\",operation_id=~\"$operation\",status_class=~\"5xx|aborted\"}[$__interval] offset -$__interval) * 0)) or increase(streamapp_apiv2_requests_total{job=~\"$job\",operation_id=~\"$operation\",status_class=~\"5xx|aborted\"}[$__interval] offset -$__interval)))",
           "legendFormat": "Server errors",
           "range": true,
           "instant": false,
@@ -830,7 +831,7 @@
             "uid": "${datasource}"
           },
           "editorMode": "code",
-          "expr": "sum(rate(streamapp_apiv2_request_duration_seconds_sum{job=~\"$job\",operation_id!~\"connect.*Socket|getPlaybackMedia|downloadFile\"}[$__rate_interval])) / (sum(rate(streamapp_apiv2_request_duration_seconds_count{job=~\"$job\",operation_id!~\"connect.*Socket|getPlaybackMedia|downloadFile\"}[$__rate_interval])) > 0)",
+          "expr": "sum(rate(streamapp_apiv2_request_duration_seconds_sum{job=~\"$job\",operation_id=~\"$operation\",operation_id!~\"connect.*Socket|getPlaybackMedia|downloadFile\"}[$__rate_interval])) / (sum(rate(streamapp_apiv2_request_duration_seconds_count{job=~\"$job\",operation_id=~\"$operation\",operation_id!~\"connect.*Socket|getPlaybackMedia|downloadFile\"}[$__rate_interval])) > 0)",
           "legendFormat": "Average",
           "range": true,
           "instant": false,
@@ -1202,7 +1203,7 @@
     },
     {
       "type": "row",
-      "title": "API \u00b7 operations, response time by operation, server & client errors",
+      "title": "API \u00b7 operations, response time by operation, media response time, server & client errors",
       "collapsed": true,
       "id": 13,
       "gridPos": {
@@ -1234,7 +1235,7 @@
                 "uid": "${datasource}"
               },
               "editorMode": "code",
-              "expr": "sort_desc(topk(10, sum by (operation_id) (((increase(streamapp_apiv2_requests_total{job=~\"$job\"}[$__range]) > (last_over_time(streamapp_apiv2_requests_total{job=~\"$job\"}[$__range]) - (streamapp_apiv2_requests_total{job=~\"$job\"} offset $__range or last_over_time(streamapp_apiv2_requests_total{job=~\"$job\"}[$__range]) * 0))) or (last_over_time(streamapp_apiv2_requests_total{job=~\"$job\"}[$__range]) - (streamapp_apiv2_requests_total{job=~\"$job\"} offset $__range or last_over_time(streamapp_apiv2_requests_total{job=~\"$job\"}[$__range]) * 0)) or increase(streamapp_apiv2_requests_total{job=~\"$job\"}[$__range]))) > 0))",
+              "expr": "sort_desc(topk(10, sum by (operation_id) (((increase(streamapp_apiv2_requests_total{job=~\"$job\",operation_id=~\"$operation\"}[$__range]) > (last_over_time(streamapp_apiv2_requests_total{job=~\"$job\",operation_id=~\"$operation\"}[$__range]) - (streamapp_apiv2_requests_total{job=~\"$job\",operation_id=~\"$operation\"} offset $__range or last_over_time(streamapp_apiv2_requests_total{job=~\"$job\",operation_id=~\"$operation\"}[$__range]) * 0))) or (last_over_time(streamapp_apiv2_requests_total{job=~\"$job\",operation_id=~\"$operation\"}[$__range]) - (streamapp_apiv2_requests_total{job=~\"$job\",operation_id=~\"$operation\"} offset $__range or last_over_time(streamapp_apiv2_requests_total{job=~\"$job\",operation_id=~\"$operation\"}[$__range]) * 0)) or increase(streamapp_apiv2_requests_total{job=~\"$job\",operation_id=~\"$operation\"}[$__range]))) > 0))",
               "legendFormat": "{{operation_id}}",
               "range": false,
               "instant": true,
@@ -1260,7 +1261,13 @@
                 ]
               },
               "decimals": 0,
-              "noValue": "No requests"
+              "noValue": "No requests",
+              "links": [
+                {
+                  "title": "Show ${__field.labels.operation_id}",
+                  "url": "/d/silo-server?${__url_time_range}&${datasource:queryparam}&${job:queryparam}&var-operation=${__field.labels.operation_id:percentencode}"
+                }
+              ]
             },
             "overrides": []
           },
@@ -1314,7 +1321,7 @@
                 "uid": "${datasource}"
               },
               "editorMode": "code",
-              "expr": "sort_desc(topk(10, sum by (operation_id) (((increase(streamapp_apiv2_request_duration_seconds_sum{job=~\"$job\",operation_id!~\"connect.*Socket|getPlaybackMedia|downloadFile\"}[$__range]) > (last_over_time(streamapp_apiv2_request_duration_seconds_sum{job=~\"$job\",operation_id!~\"connect.*Socket|getPlaybackMedia|downloadFile\"}[$__range]) - (streamapp_apiv2_request_duration_seconds_sum{job=~\"$job\",operation_id!~\"connect.*Socket|getPlaybackMedia|downloadFile\"} offset $__range or last_over_time(streamapp_apiv2_request_duration_seconds_sum{job=~\"$job\",operation_id!~\"connect.*Socket|getPlaybackMedia|downloadFile\"}[$__range]) * 0))) or (last_over_time(streamapp_apiv2_request_duration_seconds_sum{job=~\"$job\",operation_id!~\"connect.*Socket|getPlaybackMedia|downloadFile\"}[$__range]) - (streamapp_apiv2_request_duration_seconds_sum{job=~\"$job\",operation_id!~\"connect.*Socket|getPlaybackMedia|downloadFile\"} offset $__range or last_over_time(streamapp_apiv2_request_duration_seconds_sum{job=~\"$job\",operation_id!~\"connect.*Socket|getPlaybackMedia|downloadFile\"}[$__range]) * 0)) or increase(streamapp_apiv2_request_duration_seconds_sum{job=~\"$job\",operation_id!~\"connect.*Socket|getPlaybackMedia|downloadFile\"}[$__range]))) / (sum by (operation_id) (((increase(streamapp_apiv2_request_duration_seconds_count{job=~\"$job\",operation_id!~\"connect.*Socket|getPlaybackMedia|downloadFile\"}[$__range]) > (last_over_time(streamapp_apiv2_request_duration_seconds_count{job=~\"$job\",operation_id!~\"connect.*Socket|getPlaybackMedia|downloadFile\"}[$__range]) - (streamapp_apiv2_request_duration_seconds_count{job=~\"$job\",operation_id!~\"connect.*Socket|getPlaybackMedia|downloadFile\"} offset $__range or last_over_time(streamapp_apiv2_request_duration_seconds_count{job=~\"$job\",operation_id!~\"connect.*Socket|getPlaybackMedia|downloadFile\"}[$__range]) * 0))) or (last_over_time(streamapp_apiv2_request_duration_seconds_count{job=~\"$job\",operation_id!~\"connect.*Socket|getPlaybackMedia|downloadFile\"}[$__range]) - (streamapp_apiv2_request_duration_seconds_count{job=~\"$job\",operation_id!~\"connect.*Socket|getPlaybackMedia|downloadFile\"} offset $__range or last_over_time(streamapp_apiv2_request_duration_seconds_count{job=~\"$job\",operation_id!~\"connect.*Socket|getPlaybackMedia|downloadFile\"}[$__range]) * 0)) or increase(streamapp_apiv2_request_duration_seconds_count{job=~\"$job\",operation_id!~\"connect.*Socket|getPlaybackMedia|downloadFile\"}[$__range]))) > 0)))",
+              "expr": "sort_desc(topk(10, sum by (operation_id) (((increase(streamapp_apiv2_request_duration_seconds_sum{job=~\"$job\",operation_id=~\"$operation\",operation_id!~\"connect.*Socket|getPlaybackMedia|downloadFile\"}[$__range]) > (last_over_time(streamapp_apiv2_request_duration_seconds_sum{job=~\"$job\",operation_id=~\"$operation\",operation_id!~\"connect.*Socket|getPlaybackMedia|downloadFile\"}[$__range]) - (streamapp_apiv2_request_duration_seconds_sum{job=~\"$job\",operation_id=~\"$operation\",operation_id!~\"connect.*Socket|getPlaybackMedia|downloadFile\"} offset $__range or last_over_time(streamapp_apiv2_request_duration_seconds_sum{job=~\"$job\",operation_id=~\"$operation\",operation_id!~\"connect.*Socket|getPlaybackMedia|downloadFile\"}[$__range]) * 0))) or (last_over_time(streamapp_apiv2_request_duration_seconds_sum{job=~\"$job\",operation_id=~\"$operation\",operation_id!~\"connect.*Socket|getPlaybackMedia|downloadFile\"}[$__range]) - (streamapp_apiv2_request_duration_seconds_sum{job=~\"$job\",operation_id=~\"$operation\",operation_id!~\"connect.*Socket|getPlaybackMedia|downloadFile\"} offset $__range or last_over_time(streamapp_apiv2_request_duration_seconds_sum{job=~\"$job\",operation_id=~\"$operation\",operation_id!~\"connect.*Socket|getPlaybackMedia|downloadFile\"}[$__range]) * 0)) or increase(streamapp_apiv2_request_duration_seconds_sum{job=~\"$job\",operation_id=~\"$operation\",operation_id!~\"connect.*Socket|getPlaybackMedia|downloadFile\"}[$__range]))) / (sum by (operation_id) (((increase(streamapp_apiv2_request_duration_seconds_count{job=~\"$job\",operation_id=~\"$operation\",operation_id!~\"connect.*Socket|getPlaybackMedia|downloadFile\"}[$__range]) > (last_over_time(streamapp_apiv2_request_duration_seconds_count{job=~\"$job\",operation_id=~\"$operation\",operation_id!~\"connect.*Socket|getPlaybackMedia|downloadFile\"}[$__range]) - (streamapp_apiv2_request_duration_seconds_count{job=~\"$job\",operation_id=~\"$operation\",operation_id!~\"connect.*Socket|getPlaybackMedia|downloadFile\"} offset $__range or last_over_time(streamapp_apiv2_request_duration_seconds_count{job=~\"$job\",operation_id=~\"$operation\",operation_id!~\"connect.*Socket|getPlaybackMedia|downloadFile\"}[$__range]) * 0))) or (last_over_time(streamapp_apiv2_request_duration_seconds_count{job=~\"$job\",operation_id=~\"$operation\",operation_id!~\"connect.*Socket|getPlaybackMedia|downloadFile\"}[$__range]) - (streamapp_apiv2_request_duration_seconds_count{job=~\"$job\",operation_id=~\"$operation\",operation_id!~\"connect.*Socket|getPlaybackMedia|downloadFile\"} offset $__range or last_over_time(streamapp_apiv2_request_duration_seconds_count{job=~\"$job\",operation_id=~\"$operation\",operation_id!~\"connect.*Socket|getPlaybackMedia|downloadFile\"}[$__range]) * 0)) or increase(streamapp_apiv2_request_duration_seconds_count{job=~\"$job\",operation_id=~\"$operation\",operation_id!~\"connect.*Socket|getPlaybackMedia|downloadFile\"}[$__range]))) > 0)))",
               "legendFormat": "{{operation_id}}",
               "range": false,
               "instant": true,
@@ -1339,7 +1346,13 @@
                   }
                 ]
               },
-              "noValue": "No requests"
+              "noValue": "No requests",
+              "links": [
+                {
+                  "title": "Show ${__field.labels.operation_id}",
+                  "url": "/d/silo-server?${__url_time_range}&${datasource:queryparam}&${job:queryparam}&var-operation=${__field.labels.operation_id:percentencode}"
+                }
+              ]
             },
             "overrides": []
           },
@@ -1393,7 +1406,7 @@
                 "uid": "${datasource}"
               },
               "editorMode": "code",
-              "expr": "sort_desc(topk(10, sum by (operation_id) (((increase(streamapp_apiv2_requests_total{job=~\"$job\",status_class=~\"5xx|aborted\"}[$__range]) > (last_over_time(streamapp_apiv2_requests_total{job=~\"$job\",status_class=~\"5xx|aborted\"}[$__range]) - (streamapp_apiv2_requests_total{job=~\"$job\",status_class=~\"5xx|aborted\"} offset $__range or last_over_time(streamapp_apiv2_requests_total{job=~\"$job\",status_class=~\"5xx|aborted\"}[$__range]) * 0))) or (last_over_time(streamapp_apiv2_requests_total{job=~\"$job\",status_class=~\"5xx|aborted\"}[$__range]) - (streamapp_apiv2_requests_total{job=~\"$job\",status_class=~\"5xx|aborted\"} offset $__range or last_over_time(streamapp_apiv2_requests_total{job=~\"$job\",status_class=~\"5xx|aborted\"}[$__range]) * 0)) or increase(streamapp_apiv2_requests_total{job=~\"$job\",status_class=~\"5xx|aborted\"}[$__range]))) > 0))",
+              "expr": "sort_desc(topk(10, sum by (operation_id) (((increase(streamapp_apiv2_requests_total{job=~\"$job\",operation_id=~\"$operation\",status_class=~\"5xx|aborted\"}[$__range]) > (last_over_time(streamapp_apiv2_requests_total{job=~\"$job\",operation_id=~\"$operation\",status_class=~\"5xx|aborted\"}[$__range]) - (streamapp_apiv2_requests_total{job=~\"$job\",operation_id=~\"$operation\",status_class=~\"5xx|aborted\"} offset $__range or last_over_time(streamapp_apiv2_requests_total{job=~\"$job\",operation_id=~\"$operation\",status_class=~\"5xx|aborted\"}[$__range]) * 0))) or (last_over_time(streamapp_apiv2_requests_total{job=~\"$job\",operation_id=~\"$operation\",status_class=~\"5xx|aborted\"}[$__range]) - (streamapp_apiv2_requests_total{job=~\"$job\",operation_id=~\"$operation\",status_class=~\"5xx|aborted\"} offset $__range or last_over_time(streamapp_apiv2_requests_total{job=~\"$job\",operation_id=~\"$operation\",status_class=~\"5xx|aborted\"}[$__range]) * 0)) or increase(streamapp_apiv2_requests_total{job=~\"$job\",operation_id=~\"$operation\",status_class=~\"5xx|aborted\"}[$__range]))) > 0))",
               "legendFormat": "{{operation_id}}",
               "range": false,
               "instant": true,
@@ -1419,7 +1432,13 @@
                 ]
               },
               "decimals": 0,
-              "noValue": "No errors"
+              "noValue": "No errors",
+              "links": [
+                {
+                  "title": "Show ${__field.labels.operation_id}",
+                  "url": "/d/silo-server?${__url_time_range}&${datasource:queryparam}&${job:queryparam}&var-operation=${__field.labels.operation_id:percentencode}"
+                }
+              ]
             },
             "overrides": []
           },
@@ -1473,7 +1492,7 @@
                 "uid": "${datasource}"
               },
               "editorMode": "code",
-              "expr": "sort_desc(topk(10, sum by (error_code) (((increase(streamapp_apiv2_requests_total{job=~\"$job\",status_class=\"4xx\"}[$__range]) > (last_over_time(streamapp_apiv2_requests_total{job=~\"$job\",status_class=\"4xx\"}[$__range]) - (streamapp_apiv2_requests_total{job=~\"$job\",status_class=\"4xx\"} offset $__range or last_over_time(streamapp_apiv2_requests_total{job=~\"$job\",status_class=\"4xx\"}[$__range]) * 0))) or (last_over_time(streamapp_apiv2_requests_total{job=~\"$job\",status_class=\"4xx\"}[$__range]) - (streamapp_apiv2_requests_total{job=~\"$job\",status_class=\"4xx\"} offset $__range or last_over_time(streamapp_apiv2_requests_total{job=~\"$job\",status_class=\"4xx\"}[$__range]) * 0)) or increase(streamapp_apiv2_requests_total{job=~\"$job\",status_class=\"4xx\"}[$__range]))) > 0))",
+              "expr": "sort_desc(topk(10, sum by (error_code) (((increase(streamapp_apiv2_requests_total{job=~\"$job\",operation_id=~\"$operation\",status_class=\"4xx\"}[$__range]) > (last_over_time(streamapp_apiv2_requests_total{job=~\"$job\",operation_id=~\"$operation\",status_class=\"4xx\"}[$__range]) - (streamapp_apiv2_requests_total{job=~\"$job\",operation_id=~\"$operation\",status_class=\"4xx\"} offset $__range or last_over_time(streamapp_apiv2_requests_total{job=~\"$job\",operation_id=~\"$operation\",status_class=\"4xx\"}[$__range]) * 0))) or (last_over_time(streamapp_apiv2_requests_total{job=~\"$job\",operation_id=~\"$operation\",status_class=\"4xx\"}[$__range]) - (streamapp_apiv2_requests_total{job=~\"$job\",operation_id=~\"$operation\",status_class=\"4xx\"} offset $__range or last_over_time(streamapp_apiv2_requests_total{job=~\"$job\",operation_id=~\"$operation\",status_class=\"4xx\"}[$__range]) * 0)) or increase(streamapp_apiv2_requests_total{job=~\"$job\",operation_id=~\"$operation\",status_class=\"4xx\"}[$__range]))) > 0))",
               "legendFormat": "{{error_code}}",
               "range": false,
               "instant": true,
@@ -1528,6 +1547,102 @@
               "displayMode": "list",
               "placement": "bottom",
               "showLegend": false
+            }
+          }
+        },
+        {
+          "type": "timeseries",
+          "title": "Media response time",
+          "description": "Average time to serve media and download requests, which take longer than other API calls.",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${datasource}"
+          },
+          "id": 36,
+          "gridPos": {
+            "h": 8,
+            "w": 24,
+            "x": 0,
+            "y": 42
+          },
+          "targets": [
+            {
+              "datasource": {
+                "type": "prometheus",
+                "uid": "${datasource}"
+              },
+              "editorMode": "code",
+              "expr": "sum(rate(streamapp_apiv2_request_duration_seconds_sum{job=~\"$job\",operation_id=~\"$operation\",operation_id=~\"getPlaybackMedia|downloadFile\"}[$__rate_interval])) / (sum(rate(streamapp_apiv2_request_duration_seconds_count{job=~\"$job\",operation_id=~\"$operation\",operation_id=~\"getPlaybackMedia|downloadFile\"}[$__rate_interval])) > 0)",
+              "legendFormat": "Average",
+              "range": true,
+              "instant": false,
+              "refId": "A"
+            }
+          ],
+          "fieldConfig": {
+            "defaults": {
+              "color": {
+                "mode": "fixed",
+                "fixedColor": "blue"
+              },
+              "custom": {
+                "axisBorderShow": false,
+                "axisCenteredZero": false,
+                "axisColorMode": "text",
+                "axisLabel": "",
+                "axisPlacement": "auto",
+                "barAlignment": 0,
+                "barWidthFactor": 0.8,
+                "drawStyle": "line",
+                "fillOpacity": 0,
+                "gradientMode": "opacity",
+                "hideFrom": {
+                  "legend": false,
+                  "tooltip": false,
+                  "viz": false
+                },
+                "insertNulls": false,
+                "lineInterpolation": "linear",
+                "lineWidth": 1,
+                "pointSize": 4,
+                "scaleDistribution": {
+                  "type": "linear"
+                },
+                "showPoints": "never",
+                "spanNulls": false,
+                "stacking": {
+                  "group": "A",
+                  "mode": "none"
+                },
+                "thresholdsStyle": {
+                  "mode": "off"
+                },
+                "axisSoftMin": 0
+              },
+              "unit": "s",
+              "thresholds": {
+                "mode": "absolute",
+                "steps": [
+                  {
+                    "color": "green",
+                    "value": null
+                  }
+                ]
+              }
+            },
+            "overrides": []
+          },
+          "options": {
+            "legend": {
+              "calcs": [],
+              "displayMode": "list",
+              "placement": "bottom",
+              "showLegend": false
+            },
+            "tooltip": {
+              "hideZeros": true,
+              "mode": "multi",
+              "sort": "desc"
             }
           }
         }
@@ -2174,8 +2289,8 @@
                 "uid": "${datasource}"
               },
               "editorMode": "code",
-              "expr": "sort_desc(topk(10, label_join(sum by (dependency, operation) (((increase(silo_dependency_operations_total{job=~\"$job\",outcome=~\"error|timeout\",operation!=\"HeadObject\"}[$__range]) > (last_over_time(silo_dependency_operations_total{job=~\"$job\",outcome=~\"error|timeout\",operation!=\"HeadObject\"}[$__range]) - (silo_dependency_operations_total{job=~\"$job\",outcome=~\"error|timeout\",operation!=\"HeadObject\"} offset $__range or last_over_time(silo_dependency_operations_total{job=~\"$job\",outcome=~\"error|timeout\",operation!=\"HeadObject\"}[$__range]) * 0))) or (last_over_time(silo_dependency_operations_total{job=~\"$job\",outcome=~\"error|timeout\",operation!=\"HeadObject\"}[$__range]) - (silo_dependency_operations_total{job=~\"$job\",outcome=~\"error|timeout\",operation!=\"HeadObject\"} offset $__range or last_over_time(silo_dependency_operations_total{job=~\"$job\",outcome=~\"error|timeout\",operation!=\"HeadObject\"}[$__range]) * 0)) or increase(silo_dependency_operations_total{job=~\"$job\",outcome=~\"error|timeout\",operation!=\"HeadObject\"}[$__range]))), \"call\", \" \", \"dependency\", \"operation\") > 0))",
-              "legendFormat": "{{call}}",
+              "expr": "sort_desc(topk(10, sum by (dependency, operation) (((increase(silo_dependency_operations_total{job=~\"$job\",outcome=~\"error|timeout\",operation!=\"HeadObject\"}[$__range]) > (last_over_time(silo_dependency_operations_total{job=~\"$job\",outcome=~\"error|timeout\",operation!=\"HeadObject\"}[$__range]) - (silo_dependency_operations_total{job=~\"$job\",outcome=~\"error|timeout\",operation!=\"HeadObject\"} offset $__range or last_over_time(silo_dependency_operations_total{job=~\"$job\",outcome=~\"error|timeout\",operation!=\"HeadObject\"}[$__range]) * 0))) or (last_over_time(silo_dependency_operations_total{job=~\"$job\",outcome=~\"error|timeout\",operation!=\"HeadObject\"}[$__range]) - (silo_dependency_operations_total{job=~\"$job\",outcome=~\"error|timeout\",operation!=\"HeadObject\"} offset $__range or last_over_time(silo_dependency_operations_total{job=~\"$job\",outcome=~\"error|timeout\",operation!=\"HeadObject\"}[$__range]) * 0)) or increase(silo_dependency_operations_total{job=~\"$job\",outcome=~\"error|timeout\",operation!=\"HeadObject\"}[$__range]))) > 0))",
+              "legendFormat": "{{dependency}} {{operation}}",
               "range": false,
               "instant": true,
               "refId": "A"
@@ -2189,7 +2304,7 @@
               "unit": "short",
               "min": 0,
               "mappings": [],
-              "displayName": "${__field.labels.call}",
+              "displayName": "${__field.labels.dependency} ${__field.labels.operation}",
               "thresholds": {
                 "mode": "absolute",
                 "steps": [
@@ -3011,6 +3126,31 @@
         "query": {
           "qryType": 1,
           "query": "label_values(silo_queue_sample_available, job)",
+          "refId": "PrometheusVariableQueryEditor-VariableQuery"
+        },
+        "refresh": 2,
+        "regex": "",
+        "skipUrlSync": false,
+        "sort": 1,
+        "type": "query"
+      },
+      {
+        "allValue": ".*",
+        "current": {},
+        "datasource": {
+          "type": "prometheus",
+          "uid": "${datasource}"
+        },
+        "definition": "label_values(streamapp_apiv2_requests_total{job=~\"$job\"}, operation_id)",
+        "hide": 0,
+        "includeAll": true,
+        "label": "Operation",
+        "multi": true,
+        "name": "operation",
+        "options": [],
+        "query": {
+          "qryType": 1,
+          "query": "label_values(streamapp_apiv2_requests_total{job=~\"$job\"}, operation_id)",
           "refId": "PrometheusVariableQueryEditor-VariableQuery"
         },
         "refresh": 2,

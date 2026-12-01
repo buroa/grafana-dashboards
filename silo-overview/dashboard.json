@@ -243,7 +243,7 @@
             "uid": "${datasource}"
           },
           "editorMode": "code",
-          "expr": "sum (((increase(silo_playback_first_frame_seconds_sum{job=~\"$job\"}[$__range]) > (last_over_time(silo_playback_first_frame_seconds_sum{job=~\"$job\"}[$__range]) - (silo_playback_first_frame_seconds_sum{job=~\"$job\"} offset $__range or last_over_time(silo_playback_first_frame_seconds_sum{job=~\"$job\"}[$__range]) * 0))) or (last_over_time(silo_playback_first_frame_seconds_sum{job=~\"$job\"}[$__range]) - (silo_playback_first_frame_seconds_sum{job=~\"$job\"} offset $__range or last_over_time(silo_playback_first_frame_seconds_sum{job=~\"$job\"}[$__range]) * 0)) or increase(silo_playback_first_frame_seconds_sum{job=~\"$job\"}[$__range]))) / (sum (((increase(silo_playback_first_frame_seconds_count{job=~\"$job\"}[$__range]) > (last_over_time(silo_playback_first_frame_seconds_count{job=~\"$job\"}[$__range]) - (silo_playback_first_frame_seconds_count{job=~\"$job\"} offset $__range or last_over_time(silo_playback_first_frame_seconds_count{job=~\"$job\"}[$__range]) * 0))) or (last_over_time(silo_playback_first_frame_seconds_count{job=~\"$job\"}[$__range]) - (silo_playback_first_frame_seconds_count{job=~\"$job\"} offset $__range or last_over_time(silo_playback_first_frame_seconds_count{job=~\"$job\"}[$__range]) * 0)) or increase(silo_playback_first_frame_seconds_count{job=~\"$job\"}[$__range]))) > 0)",
+          "expr": "sum(((increase(silo_playback_first_frame_seconds_sum{job=~\"$job\",client=~\"$client\"}[$__range]) > (last_over_time(silo_playback_first_frame_seconds_sum{job=~\"$job\",client=~\"$client\"}[$__range]) - (silo_playback_first_frame_seconds_sum{job=~\"$job\",client=~\"$client\"} offset $__range or last_over_time(silo_playback_first_frame_seconds_sum{job=~\"$job\",client=~\"$client\"}[$__range]) * 0))) or (last_over_time(silo_playback_first_frame_seconds_sum{job=~\"$job\",client=~\"$client\"}[$__range]) - (silo_playback_first_frame_seconds_sum{job=~\"$job\",client=~\"$client\"} offset $__range or last_over_time(silo_playback_first_frame_seconds_sum{job=~\"$job\",client=~\"$client\"}[$__range]) * 0)) or increase(silo_playback_first_frame_seconds_sum{job=~\"$job\",client=~\"$client\"}[$__range]))) / (sum(((increase(silo_playback_first_frame_seconds_count{job=~\"$job\",client=~\"$client\"}[$__range]) > (last_over_time(silo_playback_first_frame_seconds_count{job=~\"$job\",client=~\"$client\"}[$__range]) - (silo_playback_first_frame_seconds_count{job=~\"$job\",client=~\"$client\"} offset $__range or last_over_time(silo_playback_first_frame_seconds_count{job=~\"$job\",client=~\"$client\"}[$__range]) * 0))) or (last_over_time(silo_playback_first_frame_seconds_count{job=~\"$job\",client=~\"$client\"}[$__range]) - (silo_playback_first_frame_seconds_count{job=~\"$job\",client=~\"$client\"} offset $__range or last_over_time(silo_playback_first_frame_seconds_count{job=~\"$job\",client=~\"$client\"}[$__range]) * 0)) or increase(silo_playback_first_frame_seconds_count{job=~\"$job\",client=~\"$client\"}[$__range]))) > 0)",
           "legendFormat": "",
           "range": false,
           "instant": true,
@@ -322,7 +322,7 @@
             "uid": "${datasource}"
           },
           "editorMode": "code",
-          "expr": "sum (((increase(silo_playback_stall_ratio_sum{job=~\"$job\"}[$__range]) > (last_over_time(silo_playback_stall_ratio_sum{job=~\"$job\"}[$__range]) - (silo_playback_stall_ratio_sum{job=~\"$job\"} offset $__range or last_over_time(silo_playback_stall_ratio_sum{job=~\"$job\"}[$__range]) * 0))) or (last_over_time(silo_playback_stall_ratio_sum{job=~\"$job\"}[$__range]) - (silo_playback_stall_ratio_sum{job=~\"$job\"} offset $__range or last_over_time(silo_playback_stall_ratio_sum{job=~\"$job\"}[$__range]) * 0)) or increase(silo_playback_stall_ratio_sum{job=~\"$job\"}[$__range]))) / (sum (((increase(silo_playback_stall_ratio_count{job=~\"$job\"}[$__range]) > (last_over_time(silo_playback_stall_ratio_count{job=~\"$job\"}[$__range]) - (silo_playback_stall_ratio_count{job=~\"$job\"} offset $__range or last_over_time(silo_playback_stall_ratio_count{job=~\"$job\"}[$__range]) * 0))) or (last_over_time(silo_playback_stall_ratio_count{job=~\"$job\"}[$__range]) - (silo_playback_stall_ratio_count{job=~\"$job\"} offset $__range or last_over_time(silo_playback_stall_ratio_count{job=~\"$job\"}[$__range]) * 0)) or increase(silo_playback_stall_ratio_count{job=~\"$job\"}[$__range]))) > 0)",
+          "expr": "sum(((increase(silo_playback_stall_ratio_sum{job=~\"$job\",client=~\"$client\"}[$__range]) > (last_over_time(silo_playback_stall_ratio_sum{job=~\"$job\",client=~\"$client\"}[$__range]) - (silo_playback_stall_ratio_sum{job=~\"$job\",client=~\"$client\"} offset $__range or last_over_time(silo_playback_stall_ratio_sum{job=~\"$job\",client=~\"$client\"}[$__range]) * 0))) or (last_over_time(silo_playback_stall_ratio_sum{job=~\"$job\",client=~\"$client\"}[$__range]) - (silo_playback_stall_ratio_sum{job=~\"$job\",client=~\"$client\"} offset $__range or last_over_time(silo_playback_stall_ratio_sum{job=~\"$job\",client=~\"$client\"}[$__range]) * 0)) or increase(silo_playback_stall_ratio_sum{job=~\"$job\",client=~\"$client\"}[$__range]))) / (sum(((increase(silo_playback_stall_ratio_count{job=~\"$job\",client=~\"$client\"}[$__range]) > (last_over_time(silo_playback_stall_ratio_count{job=~\"$job\",client=~\"$client\"}[$__range]) - (silo_playback_stall_ratio_count{job=~\"$job\",client=~\"$client\"} offset $__range or last_over_time(silo_playback_stall_ratio_count{job=~\"$job\",client=~\"$client\"}[$__range]) * 0))) or (last_over_time(silo_playback_stall_ratio_count{job=~\"$job\",client=~\"$client\"}[$__range]) - (silo_playback_stall_ratio_count{job=~\"$job\",client=~\"$client\"} offset $__range or last_over_time(silo_playback_stall_ratio_count{job=~\"$job\",client=~\"$client\"}[$__range]) * 0)) or increase(silo_playback_stall_ratio_count{job=~\"$job\",client=~\"$client\"}[$__range]))) > 0)",
           "legendFormat": "",
           "range": false,
           "instant": true,
@@ -402,7 +402,7 @@
             "uid": "${datasource}"
           },
           "editorMode": "code",
-          "expr": "sum(((increase(silo_playback_stall_ratio_count{job=~\"$job\"}[$__range]) > (last_over_time(silo_playback_stall_ratio_count{job=~\"$job\"}[$__range]) - (silo_playback_stall_ratio_count{job=~\"$job\"} offset $__range or last_over_time(silo_playback_stall_ratio_count{job=~\"$job\"}[$__range]) * 0))) or (last_over_time(silo_playback_stall_ratio_count{job=~\"$job\"}[$__range]) - (silo_playback_stall_ratio_count{job=~\"$job\"} offset $__range or last_over_time(silo_playback_stall_ratio_count{job=~\"$job\"}[$__range]) * 0)) or increase(silo_playback_stall_ratio_count{job=~\"$job\"}[$__range]))) or vector(0)",
+          "expr": "sum(((increase(silo_playback_stall_ratio_count{job=~\"$job\",client=~\"$client\"}[$__range]) > (last_over_time(silo_playback_stall_ratio_count{job=~\"$job\",client=~\"$client\"}[$__range]) - (silo_playback_stall_ratio_count{job=~\"$job\",client=~\"$client\"} offset $__range or last_over_time(silo_playback_stall_ratio_count{job=~\"$job\",client=~\"$client\"}[$__range]) * 0))) or (last_over_time(silo_playback_stall_ratio_count{job=~\"$job\",client=~\"$client\"}[$__range]) - (silo_playback_stall_ratio_count{job=~\"$job\",client=~\"$client\"} offset $__range or last_over_time(silo_playback_stall_ratio_count{job=~\"$job\",client=~\"$client\"}[$__range]) * 0)) or increase(silo_playback_stall_ratio_count{job=~\"$job\",client=~\"$client\"}[$__range]))) or vector(0)",
           "legendFormat": "",
           "range": false,
           "instant": true,
@@ -474,7 +474,7 @@
             "uid": "${datasource}"
           },
           "editorMode": "code",
-          "expr": "(sum(((increase(silo_playback_stall_ratio_count{job=~\"$job\",delivery=\"original_http\"}[$__range]) > (last_over_time(silo_playback_stall_ratio_count{job=~\"$job\",delivery=\"original_http\"}[$__range]) - (silo_playback_stall_ratio_count{job=~\"$job\",delivery=\"original_http\"} offset $__range or last_over_time(silo_playback_stall_ratio_count{job=~\"$job\",delivery=\"original_http\"}[$__range]) * 0))) or (last_over_time(silo_playback_stall_ratio_count{job=~\"$job\",delivery=\"original_http\"}[$__range]) - (silo_playback_stall_ratio_count{job=~\"$job\",delivery=\"original_http\"} offset $__range or last_over_time(silo_playback_stall_ratio_count{job=~\"$job\",delivery=\"original_http\"}[$__range]) * 0)) or increase(silo_playback_stall_ratio_count{job=~\"$job\",delivery=\"original_http\"}[$__range]))) or vector(0)) / (sum(((increase(silo_playback_stall_ratio_count{job=~\"$job\"}[$__range]) > (last_over_time(silo_playback_stall_ratio_count{job=~\"$job\"}[$__range]) - (silo_playback_stall_ratio_count{job=~\"$job\"} offset $__range or last_over_time(silo_playback_stall_ratio_count{job=~\"$job\"}[$__range]) * 0))) or (last_over_time(silo_playback_stall_ratio_count{job=~\"$job\"}[$__range]) - (silo_playback_stall_ratio_count{job=~\"$job\"} offset $__range or last_over_time(silo_playback_stall_ratio_count{job=~\"$job\"}[$__range]) * 0)) or increase(silo_playback_stall_ratio_count{job=~\"$job\"}[$__range]))) > 0)",
+          "expr": "(sum(((increase(silo_playback_stall_ratio_count{job=~\"$job\",client=~\"$client\",delivery=\"original_http\"}[$__range]) > (last_over_time(silo_playback_stall_ratio_count{job=~\"$job\",client=~\"$client\",delivery=\"original_http\"}[$__range]) - (silo_playback_stall_ratio_count{job=~\"$job\",client=~\"$client\",delivery=\"original_http\"} offset $__range or last_over_time(silo_playback_stall_ratio_count{job=~\"$job\",client=~\"$client\",delivery=\"original_http\"}[$__range]) * 0))) or (last_over_time(silo_playback_stall_ratio_count{job=~\"$job\",client=~\"$client\",delivery=\"original_http\"}[$__range]) - (silo_playback_stall_ratio_count{job=~\"$job\",client=~\"$client\",delivery=\"original_http\"} offset $__range or last_over_time(silo_playback_stall_ratio_count{job=~\"$job\",client=~\"$client\",delivery=\"original_http\"}[$__range]) * 0)) or increase(silo_playback_stall_ratio_count{job=~\"$job\",client=~\"$client\",delivery=\"original_http\"}[$__range]))) or vector(0)) / (sum(((increase(silo_playback_stall_ratio_count{job=~\"$job\",client=~\"$client\"}[$__range]) > (last_over_time(silo_playback_stall_ratio_count{job=~\"$job\",client=~\"$client\"}[$__range]) - (silo_playback_stall_ratio_count{job=~\"$job\",client=~\"$client\"} offset $__range or last_over_time(silo_playback_stall_ratio_count{job=~\"$job\",client=~\"$client\"}[$__range]) * 0))) or (last_over_time(silo_playback_stall_ratio_count{job=~\"$job\",client=~\"$client\"}[$__range]) - (silo_playback_stall_ratio_count{job=~\"$job\",client=~\"$client\"} offset $__range or last_over_time(silo_playback_stall_ratio_count{job=~\"$job\",client=~\"$client\"}[$__range]) * 0)) or increase(silo_playback_stall_ratio_count{job=~\"$job\",client=~\"$client\"}[$__range]))) > 0)",
           "legendFormat": "",
           "range": false,
           "instant": true,
@@ -630,7 +630,7 @@
             "uid": "${datasource}"
           },
           "editorMode": "code",
-          "expr": "sum (((increase(silo_playback_first_frame_seconds_sum{job=~\"$job\"}[$__interval] offset -$__interval) > (last_over_time(silo_playback_first_frame_seconds_sum{job=~\"$job\"}[$__interval] offset -$__interval) - (silo_playback_first_frame_seconds_sum{job=~\"$job\"} or last_over_time(silo_playback_first_frame_seconds_sum{job=~\"$job\"}[$__interval] offset -$__interval) * 0))) or (last_over_time(silo_playback_first_frame_seconds_sum{job=~\"$job\"}[$__interval] offset -$__interval) - (silo_playback_first_frame_seconds_sum{job=~\"$job\"} or last_over_time(silo_playback_first_frame_seconds_sum{job=~\"$job\"}[$__interval] offset -$__interval) * 0)) or increase(silo_playback_first_frame_seconds_sum{job=~\"$job\"}[$__interval] offset -$__interval))) / (sum (((increase(silo_playback_first_frame_seconds_count{job=~\"$job\"}[$__interval] offset -$__interval) > (last_over_time(silo_playback_first_frame_seconds_count{job=~\"$job\"}[$__interval] offset -$__interval) - (silo_playback_first_frame_seconds_count{job=~\"$job\"} or last_over_time(silo_playback_first_frame_seconds_count{job=~\"$job\"}[$__interval] offset -$__interval) * 0))) or (last_over_time(silo_playback_first_frame_seconds_count{job=~\"$job\"}[$__interval] offset -$__interval) - (silo_playback_first_frame_seconds_count{job=~\"$job\"} or last_over_time(silo_playback_first_frame_seconds_count{job=~\"$job\"}[$__interval] offset -$__interval) * 0)) or increase(silo_playback_first_frame_seconds_count{job=~\"$job\"}[$__interval] offset -$__interval))) > 0)",
+          "expr": "sum(((increase(silo_playback_first_frame_seconds_sum{job=~\"$job\",client=~\"$client\"}[$__interval] offset -$__interval) > (last_over_time(silo_playback_first_frame_seconds_sum{job=~\"$job\",client=~\"$client\"}[$__interval] offset -$__interval) - (silo_playback_first_frame_seconds_sum{job=~\"$job\",client=~\"$client\"} or last_over_time(silo_playback_first_frame_seconds_sum{job=~\"$job\",client=~\"$client\"}[$__interval] offset -$__interval) * 0))) or (last_over_time(silo_playback_first_frame_seconds_sum{job=~\"$job\",client=~\"$client\"}[$__interval] offset -$__interval) - (silo_playback_first_frame_seconds_sum{job=~\"$job\",client=~\"$client\"} or last_over_time(silo_playback_first_frame_seconds_sum{job=~\"$job\",client=~\"$client\"}[$__interval] offset -$__interval) * 0)) or increase(silo_playback_first_frame_seconds_sum{job=~\"$job\",client=~\"$client\"}[$__interval] offset -$__interval))) / (sum(((increase(silo_playback_first_frame_seconds_count{job=~\"$job\",client=~\"$client\"}[$__interval] offset -$__interval) > (last_over_time(silo_playback_first_frame_seconds_count{job=~\"$job\",client=~\"$client\"}[$__interval] offset -$__interval) - (silo_playback_first_frame_seconds_count{job=~\"$job\",client=~\"$client\"} or last_over_time(silo_playback_first_frame_seconds_count{job=~\"$job\",client=~\"$client\"}[$__interval] offset -$__interval) * 0))) or (last_over_time(silo_playback_first_frame_seconds_count{job=~\"$job\",client=~\"$client\"}[$__interval] offset -$__interval) - (silo_playback_first_frame_seconds_count{job=~\"$job\",client=~\"$client\"} or last_over_time(silo_playback_first_frame_seconds_count{job=~\"$job\",client=~\"$client\"}[$__interval] offset -$__interval) * 0)) or increase(silo_playback_first_frame_seconds_count{job=~\"$job\",client=~\"$client\"}[$__interval] offset -$__interval))) > 0)",
           "legendFormat": "Start time",
           "range": true,
           "instant": false,
@@ -744,7 +744,7 @@
             "uid": "${datasource}"
           },
           "editorMode": "code",
-          "expr": "sum (((increase(silo_playback_stall_ratio_sum{job=~\"$job\"}[$__interval] offset -$__interval) > (last_over_time(silo_playback_stall_ratio_sum{job=~\"$job\"}[$__interval] offset -$__interval) - (silo_playback_stall_ratio_sum{job=~\"$job\"} or last_over_time(silo_playback_stall_ratio_sum{job=~\"$job\"}[$__interval] offset -$__interval) * 0))) or (last_over_time(silo_playback_stall_ratio_sum{job=~\"$job\"}[$__interval] offset -$__interval) - (silo_playback_stall_ratio_sum{job=~\"$job\"} or last_over_time(silo_playback_stall_ratio_sum{job=~\"$job\"}[$__interval] offset -$__interval) * 0)) or increase(silo_playback_stall_ratio_sum{job=~\"$job\"}[$__interval] offset -$__interval))) / (sum (((increase(silo_playback_stall_ratio_count{job=~\"$job\"}[$__interval] offset -$__interval) > (last_over_time(silo_playback_stall_ratio_count{job=~\"$job\"}[$__interval] offset -$__interval) - (silo_playback_stall_ratio_count{job=~\"$job\"} or last_over_time(silo_playback_stall_ratio_count{job=~\"$job\"}[$__interval] offset -$__interval) * 0))) or (last_over_time(silo_playback_stall_ratio_count{job=~\"$job\"}[$__interval] offset -$__interval) - (silo_playback_stall_ratio_count{job=~\"$job\"} or last_over_time(silo_playback_stall_ratio_count{job=~\"$job\"}[$__interval] offset -$__interval) * 0)) or increase(silo_playback_stall_ratio_count{job=~\"$job\"}[$__interval] offset -$__interval))) > 0)",
+          "expr": "sum(((increase(silo_playback_stall_ratio_sum{job=~\"$job\",client=~\"$client\"}[$__interval] offset -$__interval) > (last_over_time(silo_playback_stall_ratio_sum{job=~\"$job\",client=~\"$client\"}[$__interval] offset -$__interval) - (silo_playback_stall_ratio_sum{job=~\"$job\",client=~\"$client\"} or last_over_time(silo_playback_stall_ratio_sum{job=~\"$job\",client=~\"$client\"}[$__interval] offset -$__interval) * 0))) or (last_over_time(silo_playback_stall_ratio_sum{job=~\"$job\",client=~\"$client\"}[$__interval] offset -$__interval) - (silo_playback_stall_ratio_sum{job=~\"$job\",client=~\"$client\"} or last_over_time(silo_playback_stall_ratio_sum{job=~\"$job\",client=~\"$client\"}[$__interval] offset -$__interval) * 0)) or increase(silo_playback_stall_ratio_sum{job=~\"$job\",client=~\"$client\"}[$__interval] offset -$__interval))) / (sum(((increase(silo_playback_stall_ratio_count{job=~\"$job\",client=~\"$client\"}[$__interval] offset -$__interval) > (last_over_time(silo_playback_stall_ratio_count{job=~\"$job\",client=~\"$client\"}[$__interval] offset -$__interval) - (silo_playback_stall_ratio_count{job=~\"$job\",client=~\"$client\"} or last_over_time(silo_playback_stall_ratio_count{job=~\"$job\",client=~\"$client\"}[$__interval] offset -$__interval) * 0))) or (last_over_time(silo_playback_stall_ratio_count{job=~\"$job\",client=~\"$client\"}[$__interval] offset -$__interval) - (silo_playback_stall_ratio_count{job=~\"$job\",client=~\"$client\"} or last_over_time(silo_playback_stall_ratio_count{job=~\"$job\",client=~\"$client\"}[$__interval] offset -$__interval) * 0)) or increase(silo_playback_stall_ratio_count{job=~\"$job\",client=~\"$client\"}[$__interval] offset -$__interval))) > 0)",
           "legendFormat": "Stalled",
           "range": true,
           "instant": false,
@@ -971,7 +971,7 @@
             "uid": "${datasource}"
           },
           "editorMode": "code",
-          "expr": "sum(((increase(silo_playback_stall_ratio_count{job=~\"$job\",delivery=\"original_http\"}[$__interval] offset -$__interval) > (last_over_time(silo_playback_stall_ratio_count{job=~\"$job\",delivery=\"original_http\"}[$__interval] offset -$__interval) - (silo_playback_stall_ratio_count{job=~\"$job\",delivery=\"original_http\"} or last_over_time(silo_playback_stall_ratio_count{job=~\"$job\",delivery=\"original_http\"}[$__interval] offset -$__interval) * 0))) or (last_over_time(silo_playback_stall_ratio_count{job=~\"$job\",delivery=\"original_http\"}[$__interval] offset -$__interval) - (silo_playback_stall_ratio_count{job=~\"$job\",delivery=\"original_http\"} or last_over_time(silo_playback_stall_ratio_count{job=~\"$job\",delivery=\"original_http\"}[$__interval] offset -$__interval) * 0)) or increase(silo_playback_stall_ratio_count{job=~\"$job\",delivery=\"original_http\"}[$__interval] offset -$__interval)))",
+          "expr": "sum(((increase(silo_playback_stall_ratio_count{job=~\"$job\",client=~\"$client\",delivery=\"original_http\"}[$__interval] offset -$__interval) > (last_over_time(silo_playback_stall_ratio_count{job=~\"$job\",client=~\"$client\",delivery=\"original_http\"}[$__interval] offset -$__interval) - (silo_playback_stall_ratio_count{job=~\"$job\",client=~\"$client\",delivery=\"original_http\"} or last_over_time(silo_playback_stall_ratio_count{job=~\"$job\",client=~\"$client\",delivery=\"original_http\"}[$__interval] offset -$__interval) * 0))) or (last_over_time(silo_playback_stall_ratio_count{job=~\"$job\",client=~\"$client\",delivery=\"original_http\"}[$__interval] offset -$__interval) - (silo_playback_stall_ratio_count{job=~\"$job\",client=~\"$client\",delivery=\"original_http\"} or last_over_time(silo_playback_stall_ratio_count{job=~\"$job\",client=~\"$client\",delivery=\"original_http\"}[$__interval] offset -$__interval) * 0)) or increase(silo_playback_stall_ratio_count{job=~\"$job\",client=~\"$client\",delivery=\"original_http\"}[$__interval] offset -$__interval)))",
           "legendFormat": "Direct play",
           "range": true,
           "instant": false,
@@ -983,7 +983,7 @@
             "uid": "${datasource}"
           },
           "editorMode": "code",
-          "expr": "sum(((increase(silo_playback_stall_ratio_count{job=~\"$job\",delivery=~\"server_remux_.+\"}[$__interval] offset -$__interval) > (last_over_time(silo_playback_stall_ratio_count{job=~\"$job\",delivery=~\"server_remux_.+\"}[$__interval] offset -$__interval) - (silo_playback_stall_ratio_count{job=~\"$job\",delivery=~\"server_remux_.+\"} or last_over_time(silo_playback_stall_ratio_count{job=~\"$job\",delivery=~\"server_remux_.+\"}[$__interval] offset -$__interval) * 0))) or (last_over_time(silo_playback_stall_ratio_count{job=~\"$job\",delivery=~\"server_remux_.+\"}[$__interval] offset -$__interval) - (silo_playback_stall_ratio_count{job=~\"$job\",delivery=~\"server_remux_.+\"} or last_over_time(silo_playback_stall_ratio_count{job=~\"$job\",delivery=~\"server_remux_.+\"}[$__interval] offset -$__interval) * 0)) or increase(silo_playback_stall_ratio_count{job=~\"$job\",delivery=~\"server_remux_.+\"}[$__interval] offset -$__interval)))",
+          "expr": "sum(((increase(silo_playback_stall_ratio_count{job=~\"$job\",client=~\"$client\",delivery=~\"server_remux_.+\"}[$__interval] offset -$__interval) > (last_over_time(silo_playback_stall_ratio_count{job=~\"$job\",client=~\"$client\",delivery=~\"server_remux_.+\"}[$__interval] offset -$__interval) - (silo_playback_stall_ratio_count{job=~\"$job\",client=~\"$client\",delivery=~\"server_remux_.+\"} or last_over_time(silo_playback_stall_ratio_count{job=~\"$job\",client=~\"$client\",delivery=~\"server_remux_.+\"}[$__interval] offset -$__interval) * 0))) or (last_over_time(silo_playback_stall_ratio_count{job=~\"$job\",client=~\"$client\",delivery=~\"server_remux_.+\"}[$__interval] offset -$__interval) - (silo_playback_stall_ratio_count{job=~\"$job\",client=~\"$client\",delivery=~\"server_remux_.+\"} or last_over_time(silo_playback_stall_ratio_count{job=~\"$job\",client=~\"$client\",delivery=~\"server_remux_.+\"}[$__interval] offset -$__interval) * 0)) or increase(silo_playback_stall_ratio_count{job=~\"$job\",client=~\"$client\",delivery=~\"server_remux_.+\"}[$__interval] offset -$__interval)))",
           "legendFormat": "Remux",
           "range": true,
           "instant": false,
@@ -995,7 +995,7 @@
             "uid": "${datasource}"
           },
           "editorMode": "code",
-          "expr": "sum(((increase(silo_playback_stall_ratio_count{job=~\"$job\",delivery=\"server_transcode_hls\"}[$__interval] offset -$__interval) > (last_over_time(silo_playback_stall_ratio_count{job=~\"$job\",delivery=\"server_transcode_hls\"}[$__interval] offset -$__interval) - (silo_playback_stall_ratio_count{job=~\"$job\",delivery=\"server_transcode_hls\"} or last_over_time(silo_playback_stall_ratio_count{job=~\"$job\",delivery=\"server_transcode_hls\"}[$__interval] offset -$__interval) * 0))) or (last_over_time(silo_playback_stall_ratio_count{job=~\"$job\",delivery=\"server_transcode_hls\"}[$__interval] offset -$__interval) - (silo_playback_stall_ratio_count{job=~\"$job\",delivery=\"server_transcode_hls\"} or last_over_time(silo_playback_stall_ratio_count{job=~\"$job\",delivery=\"server_transcode_hls\"}[$__interval] offset -$__interval) * 0)) or increase(silo_playback_stall_ratio_count{job=~\"$job\",delivery=\"server_transcode_hls\"}[$__interval] offset -$__interval)))",
+          "expr": "sum(((increase(silo_playback_stall_ratio_count{job=~\"$job\",client=~\"$client\",delivery=\"server_transcode_hls\"}[$__interval] offset -$__interval) > (last_over_time(silo_playback_stall_ratio_count{job=~\"$job\",client=~\"$client\",delivery=\"server_transcode_hls\"}[$__interval] offset -$__interval) - (silo_playback_stall_ratio_count{job=~\"$job\",client=~\"$client\",delivery=\"server_transcode_hls\"} or last_over_time(silo_playback_stall_ratio_count{job=~\"$job\",client=~\"$client\",delivery=\"server_transcode_hls\"}[$__interval] offset -$__interval) * 0))) or (last_over_time(silo_playback_stall_ratio_count{job=~\"$job\",client=~\"$client\",delivery=\"server_transcode_hls\"}[$__interval] offset -$__interval) - (silo_playback_stall_ratio_count{job=~\"$job\",client=~\"$client\",delivery=\"server_transcode_hls\"} or last_over_time(silo_playback_stall_ratio_count{job=~\"$job\",client=~\"$client\",delivery=\"server_transcode_hls\"}[$__interval] offset -$__interval) * 0)) or increase(silo_playback_stall_ratio_count{job=~\"$job\",client=~\"$client\",delivery=\"server_transcode_hls\"}[$__interval] offset -$__interval)))",
           "legendFormat": "Transcode",
           "range": true,
           "instant": false,
@@ -1007,7 +1007,7 @@
             "uid": "${datasource}"
           },
           "editorMode": "code",
-          "expr": "sum(((increase(silo_playback_stall_ratio_count{job=~\"$job\",delivery=\"unknown\"}[$__interval] offset -$__interval) > (last_over_time(silo_playback_stall_ratio_count{job=~\"$job\",delivery=\"unknown\"}[$__interval] offset -$__interval) - (silo_playback_stall_ratio_count{job=~\"$job\",delivery=\"unknown\"} or last_over_time(silo_playback_stall_ratio_count{job=~\"$job\",delivery=\"unknown\"}[$__interval] offset -$__interval) * 0))) or (last_over_time(silo_playback_stall_ratio_count{job=~\"$job\",delivery=\"unknown\"}[$__interval] offset -$__interval) - (silo_playback_stall_ratio_count{job=~\"$job\",delivery=\"unknown\"} or last_over_time(silo_playback_stall_ratio_count{job=~\"$job\",delivery=\"unknown\"}[$__interval] offset -$__interval) * 0)) or increase(silo_playback_stall_ratio_count{job=~\"$job\",delivery=\"unknown\"}[$__interval] offset -$__interval))) > 0",
+          "expr": "sum(((increase(silo_playback_stall_ratio_count{job=~\"$job\",client=~\"$client\",delivery=\"unknown\"}[$__interval] offset -$__interval) > (last_over_time(silo_playback_stall_ratio_count{job=~\"$job\",client=~\"$client\",delivery=\"unknown\"}[$__interval] offset -$__interval) - (silo_playback_stall_ratio_count{job=~\"$job\",client=~\"$client\",delivery=\"unknown\"} or last_over_time(silo_playback_stall_ratio_count{job=~\"$job\",client=~\"$client\",delivery=\"unknown\"}[$__interval] offset -$__interval) * 0))) or (last_over_time(silo_playback_stall_ratio_count{job=~\"$job\",client=~\"$client\",delivery=\"unknown\"}[$__interval] offset -$__interval) - (silo_playback_stall_ratio_count{job=~\"$job\",client=~\"$client\",delivery=\"unknown\"} or last_over_time(silo_playback_stall_ratio_count{job=~\"$job\",client=~\"$client\",delivery=\"unknown\"}[$__interval] offset -$__interval) * 0)) or increase(silo_playback_stall_ratio_count{job=~\"$job\",client=~\"$client\",delivery=\"unknown\"}[$__interval] offset -$__interval))) > 0",
           "legendFormat": "Other",
           "range": true,
           "instant": false,
@@ -1179,7 +1179,7 @@
                 "uid": "${datasource}"
               },
               "editorMode": "code",
-              "expr": "sort_desc(topk(10, sum by (client) (((increase(silo_playback_first_frame_seconds_sum{job=~\"$job\"}[$__range]) > (last_over_time(silo_playback_first_frame_seconds_sum{job=~\"$job\"}[$__range]) - (silo_playback_first_frame_seconds_sum{job=~\"$job\"} offset $__range or last_over_time(silo_playback_first_frame_seconds_sum{job=~\"$job\"}[$__range]) * 0))) or (last_over_time(silo_playback_first_frame_seconds_sum{job=~\"$job\"}[$__range]) - (silo_playback_first_frame_seconds_sum{job=~\"$job\"} offset $__range or last_over_time(silo_playback_first_frame_seconds_sum{job=~\"$job\"}[$__range]) * 0)) or increase(silo_playback_first_frame_seconds_sum{job=~\"$job\"}[$__range]))) / (sum by (client) (((increase(silo_playback_first_frame_seconds_count{job=~\"$job\"}[$__range]) > (last_over_time(silo_playback_first_frame_seconds_count{job=~\"$job\"}[$__range]) - (silo_playback_first_frame_seconds_count{job=~\"$job\"} offset $__range or last_over_time(silo_playback_first_frame_seconds_count{job=~\"$job\"}[$__range]) * 0))) or (last_over_time(silo_playback_first_frame_seconds_count{job=~\"$job\"}[$__range]) - (silo_playback_first_frame_seconds_count{job=~\"$job\"} offset $__range or last_over_time(silo_playback_first_frame_seconds_count{job=~\"$job\"}[$__range]) * 0)) or increase(silo_playback_first_frame_seconds_count{job=~\"$job\"}[$__range]))) > 0)))",
+              "expr": "sort_desc(topk(10, sum by (client) (((increase(silo_playback_first_frame_seconds_sum{job=~\"$job\",client=~\"$client\"}[$__range]) > (last_over_time(silo_playback_first_frame_seconds_sum{job=~\"$job\",client=~\"$client\"}[$__range]) - (silo_playback_first_frame_seconds_sum{job=~\"$job\",client=~\"$client\"} offset $__range or last_over_time(silo_playback_first_frame_seconds_sum{job=~\"$job\",client=~\"$client\"}[$__range]) * 0))) or (last_over_time(silo_playback_first_frame_seconds_sum{job=~\"$job\",client=~\"$client\"}[$__range]) - (silo_playback_first_frame_seconds_sum{job=~\"$job\",client=~\"$client\"} offset $__range or last_over_time(silo_playback_first_frame_seconds_sum{job=~\"$job\",client=~\"$client\"}[$__range]) * 0)) or increase(silo_playback_first_frame_seconds_sum{job=~\"$job\",client=~\"$client\"}[$__range]))) / (sum by (client) (((increase(silo_playback_first_frame_seconds_count{job=~\"$job\",client=~\"$client\"}[$__range]) > (last_over_time(silo_playback_first_frame_seconds_count{job=~\"$job\",client=~\"$client\"}[$__range]) - (silo_playback_first_frame_seconds_count{job=~\"$job\",client=~\"$client\"} offset $__range or last_over_time(silo_playback_first_frame_seconds_count{job=~\"$job\",client=~\"$client\"}[$__range]) * 0))) or (last_over_time(silo_playback_first_frame_seconds_count{job=~\"$job\",client=~\"$client\"}[$__range]) - (silo_playback_first_frame_seconds_count{job=~\"$job\",client=~\"$client\"} offset $__range or last_over_time(silo_playback_first_frame_seconds_count{job=~\"$job\",client=~\"$client\"}[$__range]) * 0)) or increase(silo_playback_first_frame_seconds_count{job=~\"$job\",client=~\"$client\"}[$__range]))) > 0)))",
               "legendFormat": "{{client}}",
               "range": false,
               "instant": true,
@@ -1204,7 +1204,13 @@
                   }
                 ]
               },
-              "noValue": "No plays"
+              "noValue": "No plays",
+              "links": [
+                {
+                  "title": "Show ${__field.labels.client}",
+                  "url": "/d/silo-overview?${__url_time_range}&${datasource:queryparam}&${job:queryparam}&var-client=${__field.labels.client:percentencode}"
+                }
+              ]
             },
             "overrides": []
           },
@@ -1258,7 +1264,7 @@
                 "uid": "${datasource}"
               },
               "editorMode": "code",
-              "expr": "sort_desc(topk(10, sum by (client) (((increase(silo_playback_stall_ratio_sum{job=~\"$job\"}[$__range]) > (last_over_time(silo_playback_stall_ratio_sum{job=~\"$job\"}[$__range]) - (silo_playback_stall_ratio_sum{job=~\"$job\"} offset $__range or last_over_time(silo_playback_stall_ratio_sum{job=~\"$job\"}[$__range]) * 0))) or (last_over_time(silo_playback_stall_ratio_sum{job=~\"$job\"}[$__range]) - (silo_playback_stall_ratio_sum{job=~\"$job\"} offset $__range or last_over_time(silo_playback_stall_ratio_sum{job=~\"$job\"}[$__range]) * 0)) or increase(silo_playback_stall_ratio_sum{job=~\"$job\"}[$__range]))) / (sum by (client) (((increase(silo_playback_stall_ratio_count{job=~\"$job\"}[$__range]) > (last_over_time(silo_playback_stall_ratio_count{job=~\"$job\"}[$__range]) - (silo_playback_stall_ratio_count{job=~\"$job\"} offset $__range or last_over_time(silo_playback_stall_ratio_count{job=~\"$job\"}[$__range]) * 0))) or (last_over_time(silo_playback_stall_ratio_count{job=~\"$job\"}[$__range]) - (silo_playback_stall_ratio_count{job=~\"$job\"} offset $__range or last_over_time(silo_playback_stall_ratio_count{job=~\"$job\"}[$__range]) * 0)) or increase(silo_playback_stall_ratio_count{job=~\"$job\"}[$__range]))) > 0)))",
+              "expr": "sort_desc(topk(10, sum by (client) (((increase(silo_playback_stall_ratio_sum{job=~\"$job\",client=~\"$client\"}[$__range]) > (last_over_time(silo_playback_stall_ratio_sum{job=~\"$job\",client=~\"$client\"}[$__range]) - (silo_playback_stall_ratio_sum{job=~\"$job\",client=~\"$client\"} offset $__range or last_over_time(silo_playback_stall_ratio_sum{job=~\"$job\",client=~\"$client\"}[$__range]) * 0))) or (last_over_time(silo_playback_stall_ratio_sum{job=~\"$job\",client=~\"$client\"}[$__range]) - (silo_playback_stall_ratio_sum{job=~\"$job\",client=~\"$client\"} offset $__range or last_over_time(silo_playback_stall_ratio_sum{job=~\"$job\",client=~\"$client\"}[$__range]) * 0)) or increase(silo_playback_stall_ratio_sum{job=~\"$job\",client=~\"$client\"}[$__range]))) / (sum by (client) (((increase(silo_playback_stall_ratio_count{job=~\"$job\",client=~\"$client\"}[$__range]) > (last_over_time(silo_playback_stall_ratio_count{job=~\"$job\",client=~\"$client\"}[$__range]) - (silo_playback_stall_ratio_count{job=~\"$job\",client=~\"$client\"} offset $__range or last_over_time(silo_playback_stall_ratio_count{job=~\"$job\",client=~\"$client\"}[$__range]) * 0))) or (last_over_time(silo_playback_stall_ratio_count{job=~\"$job\",client=~\"$client\"}[$__range]) - (silo_playback_stall_ratio_count{job=~\"$job\",client=~\"$client\"} offset $__range or last_over_time(silo_playback_stall_ratio_count{job=~\"$job\",client=~\"$client\"}[$__range]) * 0)) or increase(silo_playback_stall_ratio_count{job=~\"$job\",client=~\"$client\"}[$__range]))) > 0)))",
               "legendFormat": "{{client}}",
               "range": false,
               "instant": true,
@@ -1284,7 +1290,13 @@
                 ]
               },
               "decimals": 2,
-              "noValue": "No plays"
+              "noValue": "No plays",
+              "links": [
+                {
+                  "title": "Show ${__field.labels.client}",
+                  "url": "/d/silo-overview?${__url_time_range}&${datasource:queryparam}&${job:queryparam}&var-client=${__field.labels.client:percentencode}"
+                }
+              ]
             },
             "overrides": []
           },
@@ -1338,11 +1350,47 @@
                 "uid": "${datasource}"
               },
               "editorMode": "code",
-              "expr": "sort_desc(topk(10, label_replace(label_replace(label_replace(label_replace(label_replace(sum by (delivery) (((increase(silo_playback_stall_ratio_sum{job=~\"$job\"}[$__range]) > (last_over_time(silo_playback_stall_ratio_sum{job=~\"$job\"}[$__range]) - (silo_playback_stall_ratio_sum{job=~\"$job\"} offset $__range or last_over_time(silo_playback_stall_ratio_sum{job=~\"$job\"}[$__range]) * 0))) or (last_over_time(silo_playback_stall_ratio_sum{job=~\"$job\"}[$__range]) - (silo_playback_stall_ratio_sum{job=~\"$job\"} offset $__range or last_over_time(silo_playback_stall_ratio_sum{job=~\"$job\"}[$__range]) * 0)) or increase(silo_playback_stall_ratio_sum{job=~\"$job\"}[$__range]))) / (sum by (delivery) (((increase(silo_playback_stall_ratio_count{job=~\"$job\"}[$__range]) > (last_over_time(silo_playback_stall_ratio_count{job=~\"$job\"}[$__range]) - (silo_playback_stall_ratio_count{job=~\"$job\"} offset $__range or last_over_time(silo_playback_stall_ratio_count{job=~\"$job\"}[$__range]) * 0))) or (last_over_time(silo_playback_stall_ratio_count{job=~\"$job\"}[$__range]) - (silo_playback_stall_ratio_count{job=~\"$job\"} offset $__range or last_over_time(silo_playback_stall_ratio_count{job=~\"$job\"}[$__range]) * 0)) or increase(silo_playback_stall_ratio_count{job=~\"$job\"}[$__range]))) > 0), \"name\", \"$1\", \"delivery\", \"(.+)\"), \"name\", \"Direct play\", \"delivery\", \"original_http\"), \"name\", \"Remux\", \"delivery\", \"server_remux_progressive\"), \"name\", \"Remux (HLS)\", \"delivery\", \"server_remux_hls\"), \"name\", \"Transcode\", \"delivery\", \"server_transcode_hls\")))",
-              "legendFormat": "{{name}}",
+              "expr": "sum(increase(silo_playback_stall_ratio_sum{job=~\"$job\",client=~\"$client\",delivery=\"original_http\"}[$__range])) / (sum(((increase(silo_playback_stall_ratio_count{job=~\"$job\",client=~\"$client\",delivery=\"original_http\"}[$__range]) > (last_over_time(silo_playback_stall_ratio_count{job=~\"$job\",client=~\"$client\",delivery=\"original_http\"}[$__range]) - (silo_playback_stall_ratio_count{job=~\"$job\",client=~\"$client\",delivery=\"original_http\"} offset $__range or last_over_time(silo_playback_stall_ratio_count{job=~\"$job\",client=~\"$client\",delivery=\"original_http\"}[$__range]) * 0))) or (last_over_time(silo_playback_stall_ratio_count{job=~\"$job\",client=~\"$client\",delivery=\"original_http\"}[$__range]) - (silo_playback_stall_ratio_count{job=~\"$job\",client=~\"$client\",delivery=\"original_http\"} offset $__range or last_over_time(silo_playback_stall_ratio_count{job=~\"$job\",client=~\"$client\",delivery=\"original_http\"}[$__range]) * 0)) or increase(silo_playback_stall_ratio_count{job=~\"$job\",client=~\"$client\",delivery=\"original_http\"}[$__range]))) > 0)",
+              "legendFormat": "Direct play",
               "range": false,
               "instant": true,
               "refId": "A"
+            },
+            {
+              "datasource": {
+                "type": "prometheus",
+                "uid": "${datasource}"
+              },
+              "editorMode": "code",
+              "expr": "sum(increase(silo_playback_stall_ratio_sum{job=~\"$job\",client=~\"$client\",delivery=~\"server_remux_.+\"}[$__range])) / (sum(increase(silo_playback_stall_ratio_count{job=~\"$job\",client=~\"$client\",delivery=~\"server_remux_.+\"}[$__range])) > 0)",
+              "legendFormat": "Remux",
+              "range": false,
+              "instant": true,
+              "refId": "B"
+            },
+            {
+              "datasource": {
+                "type": "prometheus",
+                "uid": "${datasource}"
+              },
+              "editorMode": "code",
+              "expr": "sum(increase(silo_playback_stall_ratio_sum{job=~\"$job\",client=~\"$client\",delivery=\"server_transcode_hls\"}[$__range])) / (sum(increase(silo_playback_stall_ratio_count{job=~\"$job\",client=~\"$client\",delivery=\"server_transcode_hls\"}[$__range])) > 0)",
+              "legendFormat": "Transcode",
+              "range": false,
+              "instant": true,
+              "refId": "C"
+            },
+            {
+              "datasource": {
+                "type": "prometheus",
+                "uid": "${datasource}"
+              },
+              "editorMode": "code",
+              "expr": "sum(increase(silo_playback_stall_ratio_sum{job=~\"$job\",client=~\"$client\",delivery=\"unknown\"}[$__range])) / (sum(increase(silo_playback_stall_ratio_count{job=~\"$job\",client=~\"$client\",delivery=\"unknown\"}[$__range])) > 0)",
+              "legendFormat": "Other",
+              "range": false,
+              "instant": true,
+              "refId": "D"
             }
           ],
           "fieldConfig": {
@@ -1353,7 +1401,6 @@
               "unit": "percentunit",
               "min": 0,
               "mappings": [],
-              "displayName": "${__field.labels.name}",
               "thresholds": {
                 "mode": "absolute",
                 "steps": [
@@ -1366,7 +1413,56 @@
               "decimals": 2,
               "noValue": "No plays"
             },
-            "overrides": []
+            "overrides": [
+              {
+                "matcher": {
+                  "id": "byFrameRefID",
+                  "options": "A"
+                },
+                "properties": [
+                  {
+                    "id": "displayName",
+                    "value": "Direct play"
+                  }
+                ]
+              },
+              {
+                "matcher": {
+                  "id": "byFrameRefID",
+                  "options": "B"
+                },
+                "properties": [
+                  {
+                    "id": "displayName",
+                    "value": "Remux"
+                  }
+                ]
+              },
+              {
+                "matcher": {
+                  "id": "byFrameRefID",
+                  "options": "C"
+                },
+                "properties": [
+                  {
+                    "id": "displayName",
+                    "value": "Transcode"
+                  }
+                ]
+              },
+              {
+                "matcher": {
+                  "id": "byFrameRefID",
+                  "options": "D"
+                },
+                "properties": [
+                  {
+                    "id": "displayName",
+                    "value": "Other"
+                  }
+                ]
+              }
+            ]
           },
           "options": {
             "displayMode": "basic",
@@ -1432,7 +1528,7 @@
                 "uid": "${datasource}"
               },
               "editorMode": "code",
-              "expr": "sort_desc(topk(10, sum by (client) (((increase(silo_playback_stall_ratio_count{job=~\"$job\"}[$__range]) > (last_over_time(silo_playback_stall_ratio_count{job=~\"$job\"}[$__range]) - (silo_playback_stall_ratio_count{job=~\"$job\"} offset $__range or last_over_time(silo_playback_stall_ratio_count{job=~\"$job\"}[$__range]) * 0))) or (last_over_time(silo_playback_stall_ratio_count{job=~\"$job\"}[$__range]) - (silo_playback_stall_ratio_count{job=~\"$job\"} offset $__range or last_over_time(silo_playback_stall_ratio_count{job=~\"$job\"}[$__range]) * 0)) or increase(silo_playback_stall_ratio_count{job=~\"$job\"}[$__range]))) > 0))",
+              "expr": "sort_desc(topk(10, sum by (client) (((increase(silo_playback_stall_ratio_count{job=~\"$job\",client=~\"$client\"}[$__range]) > (last_over_time(silo_playback_stall_ratio_count{job=~\"$job\",client=~\"$client\"}[$__range]) - (silo_playback_stall_ratio_count{job=~\"$job\",client=~\"$client\"} offset $__range or last_over_time(silo_playback_stall_ratio_count{job=~\"$job\",client=~\"$client\"}[$__range]) * 0))) or (last_over_time(silo_playback_stall_ratio_count{job=~\"$job\",client=~\"$client\"}[$__range]) - (silo_playback_stall_ratio_count{job=~\"$job\",client=~\"$client\"} offset $__range or last_over_time(silo_playback_stall_ratio_count{job=~\"$job\",client=~\"$client\"}[$__range]) * 0)) or increase(silo_playback_stall_ratio_count{job=~\"$job\",client=~\"$client\"}[$__range]))) > 0))",
               "legendFormat": "{{client}}",
               "range": false,
               "instant": true,
@@ -1458,7 +1554,13 @@
                 ]
               },
               "decimals": 0,
-              "noValue": "No plays"
+              "noValue": "No plays",
+              "links": [
+                {
+                  "title": "Show ${__field.labels.client}",
+                  "url": "/d/silo-overview?${__url_time_range}&${datasource:queryparam}&${job:queryparam}&var-client=${__field.labels.client:percentencode}"
+                }
+              ]
             },
             "overrides": []
           },
@@ -1686,6 +1788,31 @@
         "query": {
           "qryType": 1,
           "query": "label_values(silo_build_info, job)",
+          "refId": "PrometheusVariableQueryEditor-VariableQuery"
+        },
+        "refresh": 2,
+        "regex": "",
+        "skipUrlSync": false,
+        "sort": 1,
+        "type": "query"
+      },
+      {
+        "allValue": ".*",
+        "current": {},
+        "datasource": {
+          "type": "prometheus",
+          "uid": "${datasource}"
+        },
+        "definition": "label_values(silo_playback_stall_ratio_count{job=~\"$job\"}, client)",
+        "hide": 0,
+        "includeAll": true,
+        "label": "Client",
+        "multi": true,
+        "name": "client",
+        "options": [],
+        "query": {
+          "qryType": 1,
+          "query": "label_values(silo_playback_stall_ratio_count{job=~\"$job\"}, client)",
           "refId": "PrometheusVariableQueryEditor-VariableQuery"
         },
         "refresh": 2,

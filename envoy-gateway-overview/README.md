@@ -11,7 +11,7 @@ Envoy Gateway at a glance: status, traffic, status codes, response time, routes 
 The first stop for an Envoy Gateway data plane. The top row answers "is it healthy?": gateway status, success rate, request volume, share of requests under 100 ms, bytes served and open connections. Below it, server errors and slow requests, traffic, and the busiest and failing routes.
 
 Collapsed rows hold the detail you only need when something looks off:
-- **Responses · client errors:** 4xx responses per hour by status code.
+- **Responses · client errors, burn rate & response time:** 4xx responses per hour by status code, server errors against a 99.9% target, and median response time at the gateway next to the backends.
 - **Proxy · CPU, memory, heap, workers & stalls:** proxy CPU and memory, Envoy heap, overload heap pressure, worker balance and event loop stalls.
 - **Config · updates, apply time & DNS:** xDS updates, config apply time, control plane connection and DNS timeouts.
 
@@ -24,9 +24,9 @@ Companion dashboards: **Envoy Gateway / Downstream** (client side) and **Envoy G
 
 ## Collapsed rows
 
-### Responses · client errors
+### Responses · client errors, burn rate & response time
 
-![Responses · client errors](2-responses-client-errors.png)
+![Responses · client errors, burn rate & response time](2-responses-client-errors.png)
 
 ### Proxy · CPU, memory, heap, workers & stalls
 

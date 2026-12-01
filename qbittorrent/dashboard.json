@@ -104,7 +104,7 @@
       }
     ]
   },
-  "description": "qBittorrent via qui: status, transfer, and per-tracker yield and activity. Tracker traffic is filtered so removed torrents don't count. The collapsed row holds library totals.",
+  "description": "qBittorrent via qui: status, transfer, and per-tracker yield and activity. Tracker traffic is filtered so removed torrents do not count. The collapsed row holds library totals.",
   "editable": false,
   "fiscalYearStartMonth": 0,
   "graphTooltip": 1,
@@ -908,7 +908,7 @@
     {
       "type": "table",
       "title": "Totals by tracker",
-      "description": "Per tracker over the selected range; removed torrents don't count. Ratio is lifetime for current torrents (\u221e = none downloaded).",
+      "description": "Per tracker over the selected range; removed torrents do not count. Ratio is lifetime for current torrents (\u221e = none downloaded).",
       "datasource": {
         "type": "prometheus",
         "uid": "${datasource}"
@@ -947,6 +947,15 @@
               {
                 "id": "custom.width",
                 "value": 140
+              },
+              {
+                "id": "links",
+                "value": [
+                  {
+                    "title": "Show ${__value.text}",
+                    "url": "/d/qbittorrent-qui-overview?${__url_time_range}&${datasource:queryparam}&${instance_name:queryparam}&var-tracker=${__value.raw:percentencode}"
+                  }
+                ]
               }
             ]
           },
@@ -1287,7 +1296,13 @@
               "tooltip": false,
               "viz": false
             }
-          }
+          },
+          "links": [
+            {
+              "title": "Show ${__field.labels.tracker_name}",
+              "url": "/d/qbittorrent-qui-overview?${__url_time_range}&${datasource:queryparam}&${instance_name:queryparam}&var-tracker=${__field.labels.tracker_name:percentencode}"
+            }
+          ]
         },
         "overrides": []
       },
@@ -1378,7 +1393,13 @@
               "tooltip": false,
               "viz": false
             }
-          }
+          },
+          "links": [
+            {
+              "title": "Show ${__field.labels.tracker_name}",
+              "url": "/d/qbittorrent-qui-overview?${__url_time_range}&${datasource:queryparam}&${instance_name:queryparam}&var-tracker=${__field.labels.tracker_name:percentencode}"
+            }
+          ]
         },
         "overrides": []
       },

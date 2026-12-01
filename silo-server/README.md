@@ -11,11 +11,13 @@ The Silo server: API requests and response time, background jobs and queues, dep
 What the Silo server is doing. The top row shows API error share, response time, requests, failed jobs, jobs and queued items. Below it, API requests per hour by outcome with response time, then background jobs per hour with the items waiting in each queue.
 
 Collapsed rows:
-- **API · operations, response time by operation, server & client errors:** busiest and slowest operations, server errors by operation and refusals by reason.
+- **API · operations, response time by operation, media response time, server & client errors:** busiest and slowest operations, response time of media and download requests, server errors by operation and refusals by reason.
 - **Jobs · kinds, duration, failures, queue age & scanned files:** job attempts and duration by kind, failures, the oldest queued item and scanner activity.
 - **Dependencies · response time, failures & Postgres pool:** Postgres, Redis, S3, plugin and transcode node calls, plus pool use and wait.
 - **Storage · disk usage & prepared downloads:** space per mount and prepared offline downloads.
 - **Runtime · CPU, memory & goroutines:** the server process itself.
+
+The `operation` variable filters the API panels, and clicking an operation selects it.
 
 Note: response time leaves out media streams, file downloads and sockets, which stay open by design. Job counts are attempts, not media items.
 
@@ -28,9 +30,9 @@ Companion dashboards: **Silo / Overview** and **Silo / Transcode**.
 
 ## Collapsed rows
 
-### API · operations, response time by operation, server & client errors
+### API · operations, response time by operation, media response time, server & client errors
 
-![API · operations, response time by operation, server & client errors](2-api-operations-response-time-by-operation-server-and-client-errors.png)
+![API · operations, response time by operation, media response time, server & client errors](2-api-operations-response-time-by-operation-server-and-client-errors.png)
 
 ### Jobs · kinds, duration, failures, queue age & scanned files
 

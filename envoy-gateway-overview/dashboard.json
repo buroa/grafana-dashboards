@@ -90,7 +90,9 @@
             9,
             10,
             13,
-            14
+            14,
+            31,
+            32
           ]
         }
       }
@@ -1785,7 +1787,7 @@
           "id": 30,
           "gridPos": {
             "h": 8,
-            "w": 24,
+            "w": 12,
             "x": 0,
             "y": 35
           },
@@ -2170,9 +2172,250 @@
             }
           },
           "interval": "1h"
+        },
+        {
+          "type": "timeseries",
+          "title": "Burn rate per hour",
+          "description": "Share of server errors each hour, divided by the share a 99.9% target allows. Above 1 is too many.",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${datasource}"
+          },
+          "id": 31,
+          "gridPos": {
+            "h": 8,
+            "w": 12,
+            "x": 12,
+            "y": 35
+          },
+          "targets": [
+            {
+              "datasource": {
+                "type": "prometheus",
+                "uid": "${datasource}"
+              },
+              "editorMode": "code",
+              "expr": "sum(increase(envoy_http_downstream_rq_xx{pod=~\"$gateway-[a-z0-9]+-[a-z0-9]+\",envoy_http_conn_manager_prefix!~\"admin|eg-.+\",envoy_response_code_class=\"5\"}[$__interval] offset -$__interval)) / sum(increase(envoy_http_downstream_rq_xx{pod=~\"$gateway-[a-z0-9]+-[a-z0-9]+\",envoy_http_conn_manager_prefix!~\"admin|eg-.+\"}[$__interval] offset -$__interval)) / 0.001",
+              "legendFormat": "Burn rate",
+              "range": true,
+              "instant": false,
+              "refId": "A"
+            }
+          ],
+          "fieldConfig": {
+            "defaults": {
+              "color": {
+                "mode": "thresholds"
+              },
+              "custom": {
+                "axisBorderShow": false,
+                "axisCenteredZero": false,
+                "axisColorMode": "text",
+                "axisLabel": "",
+                "axisPlacement": "auto",
+                "barAlignment": 1,
+                "barWidthFactor": 0.8,
+                "drawStyle": "bars",
+                "fillOpacity": 85,
+                "gradientMode": "scheme",
+                "hideFrom": {
+                  "legend": false,
+                  "tooltip": false,
+                  "viz": false
+                },
+                "insertNulls": false,
+                "lineInterpolation": "linear",
+                "lineWidth": 1,
+                "pointSize": 4,
+                "scaleDistribution": {
+                  "type": "linear"
+                },
+                "showPoints": "never",
+                "spanNulls": false,
+                "stacking": {
+                  "group": "A",
+                  "mode": "none"
+                },
+                "thresholdsStyle": {
+                  "mode": "dashed"
+                },
+                "axisSoftMin": 0
+              },
+              "unit": "short",
+              "thresholds": {
+                "mode": "absolute",
+                "steps": [
+                  {
+                    "color": "green",
+                    "value": null
+                  },
+                  {
+                    "color": "yellow",
+                    "value": 1
+                  },
+                  {
+                    "color": "red",
+                    "value": 6
+                  },
+                  {
+                    "color": "dark-red",
+                    "value": 14.4
+                  }
+                ]
+              },
+              "decimals": 1,
+              "noValue": "No requests"
+            },
+            "overrides": []
+          },
+          "options": {
+            "legend": {
+              "calcs": [
+                "mean"
+              ],
+              "displayMode": "list",
+              "placement": "bottom",
+              "showLegend": true
+            },
+            "tooltip": {
+              "hideZeros": true,
+              "mode": "multi",
+              "sort": "desc"
+            }
+          },
+          "interval": "1h"
+        },
+        {
+          "type": "timeseries",
+          "title": "Gateway and backend response time per hour",
+          "description": "Median request time each hour at the gateway and at the backends; a wide gap means the delay is outside the backends.",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${datasource}"
+          },
+          "id": 32,
+          "gridPos": {
+            "h": 8,
+            "w": 24,
+            "x": 0,
+            "y": 43
+          },
+          "targets": [
+            {
+              "datasource": {
+                "type": "prometheus",
+                "uid": "${datasource}"
+              },
+              "editorMode": "code",
+              "expr": "histogram_quantile(0.5, sum by (le) (increase(envoy_http_downstream_rq_time_bucket{pod=~\"$gateway-[a-z0-9]+-[a-z0-9]+\",envoy_http_conn_manager_prefix!~\"admin|eg-.+\"}[$__interval] offset -$__interval)))",
+              "legendFormat": "Gateway",
+              "range": true,
+              "instant": false,
+              "refId": "A"
+            },
+            {
+              "datasource": {
+                "type": "prometheus",
+                "uid": "${datasource}"
+              },
+              "editorMode": "code",
+              "expr": "histogram_quantile(0.5, sum by (le) (increase(envoy_cluster_upstream_rq_time_bucket{pod=~\"$gateway-[a-z0-9]+-[a-z0-9]+\",envoy_cluster_name=~\"(http|grpc|tls|tcp|udp)route/.+\"}[$__interval] offset -$__interval)))",
+              "legendFormat": "Backend",
+              "range": true,
+              "instant": false,
+              "refId": "B"
+            }
+          ],
+          "fieldConfig": {
+            "defaults": {
+              "color": {
+                "mode": "fixed",
+                "fixedColor": "blue"
+              },
+              "custom": {
+                "axisBorderShow": false,
+                "axisCenteredZero": false,
+                "axisColorMode": "text",
+                "axisLabel": "",
+                "axisPlacement": "auto",
+                "barAlignment": 0,
+                "barWidthFactor": 0.8,
+                "drawStyle": "line",
+                "fillOpacity": 0,
+                "gradientMode": "none",
+                "hideFrom": {
+                  "legend": false,
+                  "tooltip": false,
+                  "viz": false
+                },
+                "insertNulls": false,
+                "lineInterpolation": "linear",
+                "lineWidth": 1,
+                "pointSize": 4,
+                "scaleDistribution": {
+                  "type": "linear"
+                },
+                "showPoints": "never",
+                "spanNulls": false,
+                "stacking": {
+                  "group": "A",
+                  "mode": "none"
+                },
+                "thresholdsStyle": {
+                  "mode": "off"
+                },
+                "axisSoftMin": 0
+              },
+              "unit": "ms",
+              "thresholds": {
+                "mode": "absolute",
+                "steps": [
+                  {
+                    "color": "green",
+                    "value": null
+                  }
+                ]
+              },
+              "decimals": 1,
+              "noValue": "No requests"
+            },
+            "overrides": [
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "Backend"
+                },
+                "properties": [
+                  {
+                    "id": "color",
+                    "value": {
+                      "fixedColor": "#8a8a8a",
+                      "mode": "fixed"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "options": {
+            "legend": {
+              "calcs": [
+                "mean"
+              ],
+              "displayMode": "list",
+              "placement": "bottom",
+              "showLegend": true
+            },
+            "tooltip": {
+              "hideZeros": true,
+              "mode": "multi",
+              "sort": "desc"
+            }
+          },
+          "interval": "1h"
         }
       ],
-      "title": "Responses \u00b7 client errors",
+      "title": "Responses \u00b7 client errors, burn rate & response time",
       "type": "row"
     },
     {
@@ -2209,8 +2452,8 @@
                 "uid": "${datasource}"
               },
               "editorMode": "code",
-              "expr": "label_replace(sum by (pod) (rate(container_cpu_usage_seconds_total{pod=~\"$gateway-[a-z0-9]+-[a-z0-9]+\",container=\"envoy\"}[$__rate_interval])), \"instance_name\", \"$1 \u00b7 $2\", \"pod\", \"(.+)-[a-z0-9]+-([a-z0-9]+)\")",
-              "legendFormat": "{{instance_name}}",
+              "expr": "sum by (pod) (rate(container_cpu_usage_seconds_total{pod=~\"$gateway-[a-z0-9]+-[a-z0-9]+\",container=\"envoy\"}[$__rate_interval]))",
+              "legendFormat": "{{pod}}",
               "range": true,
               "instant": false,
               "refId": "A"
@@ -2304,8 +2547,8 @@
                 "uid": "${datasource}"
               },
               "editorMode": "code",
-              "expr": "label_replace(sum by (pod) (container_memory_working_set_bytes{pod=~\"$gateway-[a-z0-9]+-[a-z0-9]+\",container=\"envoy\"}), \"instance_name\", \"$1 \u00b7 $2\", \"pod\", \"(.+)-[a-z0-9]+-([a-z0-9]+)\")",
-              "legendFormat": "{{instance_name}}",
+              "expr": "sum by (pod) (container_memory_working_set_bytes{pod=~\"$gateway-[a-z0-9]+-[a-z0-9]+\",container=\"envoy\"})",
+              "legendFormat": "{{pod}}",
               "range": true,
               "instant": false,
               "refId": "A"
@@ -2582,8 +2825,8 @@
                 "uid": "${datasource}"
               },
               "editorMode": "code",
-              "expr": "label_replace(max by (pod) (envoy_overload_envoy_resource_monitors_fixed_heap_pressure{pod=~\"$gateway-[a-z0-9]+-[a-z0-9]+\"}) / 100, \"instance_name\", \"$1 \u00b7 $2\", \"pod\", \"(.+)-[a-z0-9]+-([a-z0-9]+)\")",
-              "legendFormat": "{{instance_name}}",
+              "expr": "max by (pod) (envoy_overload_envoy_resource_monitors_fixed_heap_pressure{pod=~\"$gateway-[a-z0-9]+-[a-z0-9]+\"}) / 100",
+              "legendFormat": "{{pod}}",
               "range": true,
               "instant": false,
               "refId": "A"
@@ -3284,8 +3527,8 @@
                 "uid": "${datasource}"
               },
               "editorMode": "code",
-              "expr": "label_replace(max by (pod) (envoy_control_plane_connected_state{pod=~\"$gateway-[a-z0-9]+-[a-z0-9]+\"}), \"instance_name\", \"$1 \u00b7 $2\", \"pod\", \"(.+)-[a-z0-9]+-([a-z0-9]+)\")",
-              "legendFormat": "{{instance_name}}",
+              "expr": "max by (pod) (envoy_control_plane_connected_state{pod=~\"$gateway-[a-z0-9]+-[a-z0-9]+\"})",
+              "legendFormat": "{{pod}}",
               "range": true,
               "instant": false,
               "refId": "A"
